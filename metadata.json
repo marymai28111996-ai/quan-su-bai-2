@@ -1,0 +1,8 @@
+{
+  "name": "Nhung chien xa nang tam tri tue Viet",
+  "description": "Bài 2 trong loạt bài Công nghiệp quốc phòng Việt Nam - Sức mạnh nội lực: hành trình tự chủ nghiên cứu, thiết kế và chế tạo XCB-01, XTC-03, PTH-01 và xe tăng hạng nhẹ T-1.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

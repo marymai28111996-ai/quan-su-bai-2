@@ -1,0 +1,2716 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BÀI 2: Những chiến xa nâng tầm trí tuệ Việt | Công nghiệp quốc phòng Việt Nam - Sức mạnh nội lực</title>
+  <meta name="description" content="Bài 2 trong loạt bài Công nghiệp quốc phòng Việt Nam - Sức mạnh nội lực: hành trình tự chủ nghiên cứu, thiết kế và chế tạo XCB-01, XTC-03, PTH-01 và xe tăng hạng nhẹ T-1." />
+  <meta property="og:title" content="BÀI 2: Những chiến xa nâng tầm trí tuệ Việt | Công nghiệp quốc phòng Việt Nam - Sức mạnh nội lực" />
+  <meta property="og:description" content="Bài 2 trong loạt bài Công nghiệp quốc phòng Việt Nam - Sức mạnh nội lực: hành trình tự chủ nghiên cứu, thiết kế và chế tạo XCB-01, XTC-03, PTH-01 và xe tăng hạng nhẹ T-1." />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Synchronized Editorial Fonts (with instant display=swap and clean Vietnamese system fallbacks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Chakra+Petch:wght@500;600;700&family=Merriweather:ital,wght@0,700;0,900;1,400;1,700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===================================================================== */
+    /* DESIGN TOKENS & BASE RESET                                            */
+    /* ===================================================================== */
+    :root {
+      --paper-tech: #F4F4EE;
+      --olive-mist: #E8ECE1;
+      --olive-soft: #EEF1E8;
+      --military-deep: #243426;
+      --military-olive: #2E4030;
+      --military-surface: #1D2B1F;
+      --brass-gold: #C88A2E;
+      --brass-soft: rgba(200, 138, 46, 0.36);
+      --crimson-star: #A62C2B;
+      --ink-dark: #1B241E;
+      --ink-muted: #4A574D;
+      --ivory-light: #F4F5EE;
+      --ivory-muted: rgba(244, 245, 238, 0.78);
+      --hairline-dark: rgba(27, 36, 30, 0.12);
+      --hairline-light: rgba(244, 245, 238, 0.14);
+      --font-serif: 'Merriweather', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-tech: 'Chakra Petch', ui-sans-serif, system-ui, sans-serif;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --radius-sm: 3px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--paper-tech);
+      color: var(--ink-dark);
+      font-family: var(--font-sans);
+      line-height: 1.75;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background-color: var(--brass-gold);
+      color: var(--ivory-light);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--brass-gold);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+
+    /* ===================================================================== */
+    /* BLUEPRINT COORDINATE GRID & REGISTRATION MARKS                        */
+    /* ===================================================================== */
+    .armor-grid {
+      position: relative;
+    }
+
+    .armor-grid::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.065;
+      background-image:
+        linear-gradient(to right, #F4F5EE 1px, transparent 1px),
+        linear-gradient(to bottom, #F4F5EE 1px, transparent 1px),
+        linear-gradient(to right, #C88A2E 1px, transparent 1px),
+        linear-gradient(to bottom, #C88A2E 1px, transparent 1px);
+      background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+      z-index: 0;
+    }
+
+    .plus-mark {
+      position: absolute;
+      font-family: var(--font-tech);
+      font-size: 13px;
+      line-height: 1;
+      color: var(--brass-gold);
+      opacity: 0.72;
+      pointer-events: none;
+      user-select: none;
+      z-index: 2;
+    }
+    .pm-tl { top: 10px; left: 12px; }
+    .pm-tr { top: 10px; right: 12px; }
+    .pm-bl { bottom: 10px; left: 12px; }
+    .pm-br { bottom: 10px; right: 12px; }
+
+    /* ===================================================================== */
+    /* HERO SECTION                                                          */
+    /* ===================================================================== */
+    .hero {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 440px;
+      max-height: 100vh;
+      max-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background-color: transparent;
+      color: var(--ivory-light);
+    }
+
+    .hero-media {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 440px;
+      max-height: 100vh;
+      max-height: 100svh;
+      z-index: 0;
+      pointer-events: none;
+      transform: translateZ(0);
+    }
+
+    .hero-cover {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      cursor: default;
+    }
+
+    .hero-cover img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 65%;
+      pointer-events: none;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(24, 36, 26, 0.08) 0%,
+        rgba(24, 36, 26, 0.2) 45%,
+        rgba(29, 43, 31, 0.88) 82%,
+        #243426 100%
+      );
+    }
+
+    @media (max-height: 460px) {
+      .hero,
+      .hero-media {
+        min-height: 100vh;
+        height: 100vh;
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 32px 24px clamp(84px, 10vw, 136px);
+      text-align: center;
+    }
+
+    .hero-series-kicker {
+      display: inline-block;
+      font-family: var(--font-tech);
+      font-weight: 700;
+      font-size: clamp(0.72rem, 1.2vw, 0.86rem);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      background: rgba(24, 36, 26, 0.82);
+      border: 1px solid rgba(200, 138, 46, 0.62);
+      padding: 6px 16px;
+      border-radius: 2px;
+      margin: 0 0 14px;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .hero-part-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-family: var(--font-tech);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      background: var(--crimson-star);
+      padding: 5px 16px;
+      border-radius: 2px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-weight: 900;
+      font-size: clamp(1.7rem, 4.3vw, 3.35rem);
+      line-height: 1.24;
+      text-transform: uppercase;
+      color: var(--ivory-light);
+      margin: 0 auto;
+      max-width: 100%;
+      letter-spacing: 0.025em;
+      text-shadow: 0 2px 18px rgba(15, 24, 17, 0.55);
+    }
+
+    @media (max-width: 768px) {
+      .hero-cover img {
+        object-position: 54% 65%;
+      }
+      .hero-content {
+        padding: 28px 18px 84px;
+      }
+      .hero-series-kicker {
+        padding: 5px 12px;
+        letter-spacing: 0.1em;
+      }
+    }
+
+    @keyframes heroFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-animate {
+      animation: heroFadeUp 680ms var(--ease-out-expo) both;
+    }
+    .hero-animate:nth-child(2) { animation-delay: 80ms; }
+    .hero-animate:nth-child(3) { animation-delay: 160ms; }
+    .hero-animate:nth-child(4) { animation-delay: 240ms; }
+
+    /* ===================================================================== */
+    /* LAYOUT CONTAINERS & EDITORIAL TYPOGRAPHY                              */
+    /* ===================================================================== */
+    .container-prose {
+      max-width: 710px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    .container-editorial {
+      max-width: 960px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    .container-wide {
+      max-width: 1180px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    .article-prose p {
+      font-size: clamp(1.04rem, 1.4vw, 1.125rem);
+      line-height: 1.88;
+      margin: 0 0 26px;
+      text-align: justify;
+      hyphens: none;
+      -webkit-hyphens: none;
+      color: var(--ink-dark);
+      overflow-wrap: break-word;
+    }
+
+    .article-prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .drop-cap::first-letter {
+      float: left;
+      font-family: var(--font-serif);
+      font-weight: 900;
+      font-size: 3.65rem;
+      line-height: 0.84;
+      padding-right: 0.65rem;
+      padding-top: 0.25rem;
+      color: var(--crimson-star);
+    }
+
+    .drop-cap::after,
+    .sapo-lead::after {
+      content: "";
+      display: table;
+      clear: both;
+    }
+
+    .box-justify {
+      text-align: justify;
+      hyphens: none;
+      -webkit-hyphens: none;
+      overflow-wrap: break-word;
+    }
+
+    @media (max-width: 520px) {
+      .article-prose p,
+      .box-justify {
+        text-align: left;
+      }
+    }
+
+    /* ===================================================================== */
+    /* SAPO (LEAD BLOCK)                                                     */
+    /* ===================================================================== */
+    .sapo-section {
+      position: relative;
+      z-index: 2;
+      background-color: var(--paper-tech);
+      padding: 52px 20px 36px;
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+      background-color: var(--paper-tech);
+    }
+
+    .sapo-card {
+      position: relative;
+      max-width: 880px;
+      margin: 0 auto;
+      background: var(--olive-mist);
+      border: 1px solid var(--hairline-dark);
+      border-top: 3px solid var(--brass-gold);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .sapo-upper {
+      padding: 36px 44px 32px;
+    }
+
+    .sapo-ornament {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .sapo-ornament .bar {
+      width: 32px;
+      height: 2px;
+      background: var(--crimson-star);
+    }
+
+    .sapo-ornament .diamond {
+      width: 8px;
+      height: 8px;
+      transform: rotate(45deg);
+      border: 1.5px solid var(--brass-gold);
+    }
+
+    .sapo-ornament .line {
+      flex: 1;
+      height: 1px;
+      background: var(--hairline-dark);
+    }
+
+    .sapo-lead {
+      margin: 0;
+      font-size: clamp(1.1rem, 1.8vw, 1.28rem);
+      line-height: 1.85;
+      font-weight: 500;
+      color: var(--ink-dark);
+    }
+
+    .sapo-drop {
+      float: left;
+      font-family: var(--font-serif);
+      font-weight: 900;
+      font-size: clamp(2.6rem, 4.5vw, 3.2rem);
+      line-height: 0.84;
+      color: var(--crimson-star);
+      margin: 5px 14px 0 0;
+    }
+
+    .sapo-highlight {
+      position: relative;
+      background: var(--military-deep);
+      color: var(--ivory-light);
+      padding: 26px 44px;
+      border-top: 1px solid var(--brass-soft);
+    }
+
+    .sapo-highlight p {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      font-size: clamp(1.06rem, 1.6vw, 1.22rem);
+      line-height: 1.8;
+      font-weight: 600;
+      color: var(--ivory-light);
+    }
+
+    @media (max-width: 640px) {
+      .sapo-upper { padding: 28px 22px 24px; }
+      .sapo-highlight { padding: 22px 22px; }
+    }
+
+    /* ===================================================================== */
+    /* CHAPTER HEADERS                                                       */
+    /* ===================================================================== */
+    .chapter-section {
+      padding-top: 56px;
+    }
+
+    .chapter-divider {
+      border-top: 1px solid var(--hairline-dark);
+      margin-top: 64px;
+    }
+
+    .chapter-banner {
+      position: relative;
+      padding: 34px 28px;
+      background: linear-gradient(135deg, #A62C2B 0%, #8C2120 100%);
+      border: 1px solid rgba(200, 138, 46, 0.48);
+      border-top: 3px solid var(--brass-gold);
+      border-radius: var(--radius-sm);
+      box-shadow: 0 18px 40px -22px rgba(140, 33, 32, 0.55);
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .chapter-banner .plus-mark {
+      color: #E7B764;
+      opacity: 0.85;
+    }
+
+    .chapter-heading {
+      font-family: var(--font-serif);
+      font-weight: 900;
+      font-size: clamp(1.75rem, 4.2vw, 3rem);
+      line-height: 1.3;
+      color: var(--ivory-light);
+      margin: 0 auto;
+      max-width: 24ch;
+      text-wrap: balance;
+      letter-spacing: -0.015em;
+    }
+
+    .chapter-underline {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .chapter-underline .u-side { width: 14px; height: 2px; background: rgba(244, 245, 238, 0.55); }
+    .chapter-underline .u-mid { width: 56px; height: 3px; background: #E7B764; }
+
+    @media (max-width: 640px) {
+      .chapter-banner {
+        padding: 24px 18px;
+        margin-bottom: 32px;
+      }
+    }
+
+    /* ===================================================================== */
+    /* PHOTOGRAPHY FRAMES, BENTO GRIDS & CAPTIONS                            */
+    /* ===================================================================== */
+    .photo-figure {
+      margin: 0 auto 44px;
+    }
+
+    .photo-frame {
+      position: relative;
+      background: var(--military-deep);
+      overflow: hidden;
+      border-radius: var(--radius-sm);
+      cursor: zoom-in;
+      display: block;
+      width: 100%;
+    }
+
+    .photo-frame img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 680ms var(--ease-out-expo), opacity 360ms ease;
+    }
+
+    .photo-frame:hover img {
+      transform: scale(1.028);
+    }
+
+    .photo-frame::after {
+      content: "Phóng to";
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      z-index: 2;
+      padding: 4px 9px;
+      font-family: var(--font-tech);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ivory-light);
+      background: rgba(36, 52, 38, 0.82);
+      border: 1px solid rgba(200, 138, 46, 0.5);
+      border-radius: 2px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 200ms ease, transform 200ms ease;
+      pointer-events: none;
+    }
+
+    .photo-frame:hover::after {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero .photo-frame::after {
+      display: none;
+    }
+
+    .aspect-16-9 { aspect-ratio: 16 / 9; }
+    .aspect-21-9 { aspect-ratio: 21 / 9; }
+    .aspect-16-10 { aspect-ratio: 16 / 10; }
+    .aspect-4-3 { aspect-ratio: 4 / 3; }
+    .aspect-3-2 { aspect-ratio: 3 / 2; }
+    .aspect-square { aspect-ratio: 1 / 1; }
+
+    .photo-caption {
+      margin: 12px 0 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    .photo-caption.on-dark {
+      color: var(--ivory-muted);
+    }
+
+    .photo-caption svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--brass-gold);
+    }
+
+    /* Reveal Animation (only hides strictly below-the-fold frames, never traps opacity: 0) */
+    .reveal-media {
+      transition: opacity 560ms var(--ease-out-expo), transform 560ms var(--ease-out-expo);
+    }
+    .reveal-media.is-pending {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    .reveal-media.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Bento & Multi-photo Layouts */
+    .media-block {
+      margin: 44px auto;
+    }
+
+    .bento-3 {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .bento-3-right {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .bento-3-main {
+      height: 100%;
+      min-height: 320px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .triptych-editorial {
+      display: grid;
+      grid-template-columns: 1fr 1.18fr 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .triptych-side {
+      aspect-ratio: 6 / 5;
+    }
+
+    .triptych-center {
+      height: 100%;
+    }
+
+    .pair-asymmetric {
+      display: grid;
+      grid-template-columns: 1.42fr 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .pair-asymmetric-lead {
+      aspect-ratio: 3 / 2;
+    }
+
+    .pair-asymmetric-side {
+      height: 100%;
+    }
+
+    .stack-gap {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .bento-3, .grid-2, .grid-3, .pair-asymmetric {
+        grid-template-columns: 1fr;
+      }
+      .bento-3-main {
+        height: auto;
+        aspect-ratio: 16 / 10;
+        min-height: 0;
+      }
+      .triptych-editorial {
+        grid-template-columns: 1fr 1fr;
+      }
+      .triptych-center {
+        grid-column: 1 / -1;
+        order: -1;
+        height: auto;
+        aspect-ratio: 4 / 3;
+      }
+      .triptych-side {
+        aspect-ratio: 3 / 2;
+      }
+      .pair-asymmetric-side {
+        height: auto;
+        aspect-ratio: 3 / 2;
+      }
+      .aspect-21-9 {
+        aspect-ratio: 16 / 9;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .triptych-editorial {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ===================================================================== */
+    /* STAT CALLOUTS, QUOTES, PROFILE SPOTLIGHT & MILESTONE                  */
+    /* ===================================================================== */
+    .stat-banner {
+      background: var(--military-deep);
+      color: var(--ivory-light);
+      padding: 22px 28px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--brass-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 28px 0;
+    }
+
+    .stat-banner-label {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-tech);
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ivory-muted);
+    }
+
+    .stat-banner-value {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .stat-number-lg {
+      font-family: var(--font-tech);
+      font-weight: 700;
+      font-size: clamp(2rem, 4vw, 2.65rem);
+      line-height: 1;
+      color: var(--brass-gold);
+    }
+
+    /* Quote Card (Special Magazine Portrait Feature — Large Photo Split) */
+    .quote-card {
+      position: relative;
+      background: var(--military-deep);
+      color: var(--ivory-light);
+      border: 1px solid var(--brass-soft);
+      border-top: 3px solid var(--brass-gold);
+      border-radius: var(--radius-sm);
+      box-shadow: 0 24px 52px -24px rgba(27, 36, 30, 0.45);
+      overflow: hidden;
+      margin: 52px auto;
+    }
+
+    .quote-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+      align-items: stretch;
+    }
+
+    .quote-card.is-reversed .quote-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    }
+
+    .quote-card.is-reversed .quote-figure {
+      order: 2;
+    }
+
+    .quote-card.is-reversed .quote-panel {
+      order: 1;
+    }
+
+    .quote-figure {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--military-surface);
+      border-right: 1px solid var(--brass-soft);
+    }
+
+    .quote-card.is-reversed .quote-figure {
+      border-right: none;
+      border-left: 1px solid var(--brass-soft);
+    }
+
+    .quote-photo {
+      flex: 1 1 auto;
+      border-radius: 0;
+      min-height: 440px;
+      height: 100%;
+    }
+
+    .quote-photo img {
+      object-position: center 15%;
+    }
+
+
+    .quote-panel {
+      position: relative;
+      padding: 40px 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .quote-mark {
+      color: var(--brass-gold);
+      opacity: 0.85;
+      margin-bottom: 16px;
+      flex-shrink: 0;
+    }
+
+    .quote-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.02rem, 1.38vw, 1.16rem);
+      line-height: 1.9;
+      font-style: italic;
+      color: var(--ivory-light);
+    }
+
+    .quote-signature {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--brass-soft);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .quote-author-name {
+      font-family: var(--font-serif);
+      font-weight: 900;
+      font-size: 1.12rem;
+      line-height: 1.3;
+      color: var(--ivory-light);
+      margin: 0 0 4px;
+    }
+
+    .quote-author-role {
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: var(--ivory-muted);
+      margin: 0;
+    }
+
+
+    @media (max-width: 900px) {
+      .quote-grid,
+      .quote-card.is-reversed .quote-grid {
+        grid-template-columns: 1fr;
+      }
+      .quote-card.is-reversed .quote-figure {
+        order: 1;
+        border-left: none;
+      }
+      .quote-card.is-reversed .quote-panel {
+        order: 2;
+      }
+      .quote-figure {
+        border-right: none;
+        border-bottom: 1px solid var(--brass-soft);
+      }
+      .quote-photo {
+        flex: none;
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 4 / 3;
+      }
+      .quote-panel {
+        padding: 28px 24px 30px;
+      }
+      .quote-signature {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+    }
+
+    /* Editorial Pull-Quote */
+    .pull-quote {
+      margin: 34px 0;
+      padding: 24px 28px;
+      border-top: 1px solid var(--brass-soft);
+      border-bottom: 1px solid var(--brass-soft);
+      background: rgba(232, 236, 225, 0.55);
+      border-radius: var(--radius-sm);
+    }
+
+    .pull-quote p {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.1rem, 2vw, 1.32rem);
+      line-height: 1.65;
+      color: var(--military-deep);
+      margin: 0 0 12px;
+      text-align: left;
+    }
+
+    .pull-quote cite {
+      display: block;
+      font-style: normal;
+      font-family: var(--font-tech);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brass-gold);
+    }
+
+    /* Profile Spotlight Card (Phạm Văn Dũng) */
+    .spotlight-card {
+      background: var(--olive-mist);
+      border: 1px solid var(--hairline-dark);
+      border-top: 2px solid var(--brass-gold);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      margin: 44px auto;
+    }
+
+    .spotlight-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      align-items: stretch;
+    }
+
+    .spotlight-media {
+      border-radius: 0;
+      min-height: 320px;
+      height: 100%;
+    }
+
+    .spotlight-media img {
+      object-position: center 18%;
+    }
+
+    .spotlight-body {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .spotlight-name {
+      font-family: var(--font-serif);
+      font-weight: 900;
+      font-size: 1.45rem;
+      color: var(--military-deep);
+      margin: 0 0 6px;
+    }
+
+    .spotlight-role {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      margin: 0 0 18px;
+    }
+
+    .spotlight-quote {
+      margin: 0;
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline-dark);
+      font-style: italic;
+      font-size: 1rem;
+      line-height: 1.78;
+      color: var(--ink-dark);
+    }
+
+    @media (max-width: 760px) {
+      .spotlight-grid { grid-template-columns: 1fr; }
+      .spotlight-media {
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 4 / 3;
+      }
+      .spotlight-body { padding: 22px; }
+    }
+
+    /* Complexity Progression Strip (Z125 & XTC-03) */
+    .metrics-strip {
+      position: relative;
+      background: var(--military-deep);
+      color: var(--ivory-light);
+      padding: 32px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--brass-soft);
+      margin: 44px auto;
+    }
+
+    .metrics-strip-title {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      font-family: var(--font-tech);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--brass-gold);
+      margin: 0 0 22px;
+    }
+
+    .metrics-3col {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .metrics-2col {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .metric-tile {
+      background: rgba(46, 64, 48, 0.84);
+      border: 1px solid var(--hairline-light);
+      padding: 20px 16px;
+      border-radius: var(--radius-sm);
+      text-align: center;
+    }
+
+    .metric-tile.is-highlight {
+      background: rgba(166, 44, 43, 0.92);
+      border-color: rgba(244, 245, 238, 0.25);
+    }
+
+    .metric-tile-val {
+      font-family: var(--font-tech);
+      font-weight: 700;
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      line-height: 1.15;
+      color: var(--ivory-light);
+    }
+
+    .metric-tile-val.gold {
+      color: var(--brass-gold);
+    }
+
+    .metric-tile-sub {
+      font-size: 0.82rem;
+      color: var(--ivory-muted);
+      margin-top: 6px;
+    }
+
+    @media (max-width: 700px) {
+      .metrics-3col, .metrics-2col { grid-template-columns: 1fr; }
+      .metrics-strip { padding: 24px 18px; }
+    }
+
+    /* Milestone Banner (08-2026) */
+    .milestone-box {
+      background: var(--olive-mist);
+      border: 1px solid var(--hairline-dark);
+      border-top: 2px solid var(--crimson-star);
+      border-radius: var(--radius-sm);
+      padding: 28px 32px;
+      margin: 44px auto;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .milestone-date {
+      background: var(--crimson-star);
+      color: var(--ivory-light);
+      padding: 16px 22px;
+      border-radius: var(--radius-sm);
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .milestone-date-label {
+      display: block;
+      font-family: var(--font-tech);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.88;
+    }
+
+    .milestone-date-num {
+      display: block;
+      font-family: var(--font-tech);
+      font-size: 1.9rem;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-top: 4px;
+    }
+
+
+    .milestone-text {
+      margin: 0;
+      font-size: 1.06rem;
+      line-height: 1.8;
+      color: var(--ink-dark);
+    }
+
+    @media (max-width: 640px) {
+      .milestone-box {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px;
+        gap: 16px;
+      }
+    }
+
+    /* ===================================================================== */
+    /* TACTICAL TECHNICAL DOSSIER CARDS (XCB-01, XTC-03, PTH-01, T-1)        */
+    /* ===================================================================== */
+    .dossier-card {
+      position: relative;
+      background: var(--military-deep);
+      color: var(--ivory-light);
+      border: 1px solid var(--brass-soft);
+      border-radius: var(--radius-sm);
+      box-shadow: 0 22px 48px -24px rgba(27, 36, 30, 0.42);
+      overflow: hidden;
+      margin: 48px auto;
+    }
+
+    .dossier-card.on-dark-section {
+      background: rgba(46, 64, 48, 0.72);
+    }
+
+    .dossier-bar {
+      position: relative;
+      z-index: 1;
+      background: rgba(29, 43, 31, 0.88);
+      border-bottom: 1px solid var(--brass-soft);
+      padding: 12px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-tech);
+    }
+
+    .dossier-bar-left {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--brass-gold);
+    }
+
+    .dossier-bar-right {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ivory-muted);
+    }
+
+    .dossier-body {
+      position: relative;
+      z-index: 1;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .dossier-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .dossier-sub {
+      font-family: var(--font-tech);
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ivory-muted);
+      margin-bottom: 4px;
+    }
+
+    .dossier-title {
+      font-family: var(--font-tech);
+      font-weight: 700;
+      font-size: clamp(1.55rem, 3vw, 2.3rem);
+      line-height: 1.15;
+      text-transform: uppercase;
+      color: var(--ivory-light);
+      margin: 0;
+    }
+
+    .dossier-title span {
+      color: var(--brass-gold);
+    }
+
+
+    .kpi-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .kpi-cell {
+      background: rgba(29, 43, 31, 0.72);
+      border: 1px solid var(--hairline-light);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+    }
+
+    .kpi-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-tech);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ivory-muted);
+      margin-bottom: 8px;
+    }
+
+    .kpi-label svg {
+      color: var(--brass-gold);
+      flex-shrink: 0;
+    }
+
+    .kpi-val {
+      font-family: var(--font-tech);
+      font-weight: 700;
+      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+      line-height: 1.15;
+      color: var(--ivory-light);
+    }
+
+    .kpi-unit {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--brass-gold);
+      margin-left: 3px;
+    }
+
+    .kpi-small {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ivory-muted);
+    }
+
+    .subsys-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .subsys-box {
+      background: rgba(29, 43, 31, 0.65);
+      border: 1px solid var(--hairline-light);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+    }
+
+    .subsys-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-tech);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brass-gold);
+      padding-bottom: 10px;
+      margin: 0 0 12px;
+      border-bottom: 1px solid var(--hairline-light);
+    }
+
+    .subsys-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.92rem;
+      color: rgba(244, 245, 238, 0.9);
+    }
+
+    .subsys-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      line-height: 1.55;
+    }
+
+    .subsys-bullet {
+      color: var(--brass-gold);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .dossier-prose {
+      border-top: 1px solid var(--hairline-light);
+      padding-top: 20px;
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.82;
+      color: rgba(244, 245, 238, 0.88);
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .dossier-bar { padding: 12px 18px; }
+      .dossier-body { padding: 22px 18px; }
+      .subsys-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ===================================================================== */
+    /* DARK SHOWCASE SECTION (PTH-01 & T-1)                                  */
+    /* ===================================================================== */
+    .dark-showcase {
+      margin-top: 72px;
+      background: var(--military-deep);
+      color: var(--ivory-light);
+      padding: 64px 0 80px;
+    }
+
+    .dark-showcase .dossier-card:last-child {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 680px) {
+      .dark-showcase {
+        padding: 44px 0 56px;
+      }
+    }
+
+    /* ===================================================================== */
+    /* LIGHTBOX GALLERY MODAL & SERIES MODAL                                 */
+    /* ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(20, 30, 22, 0.95);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .lightbox-shell {
+      position: relative;
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lightbox-topbar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-family: var(--font-tech);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      color: var(--ivory-muted);
+    }
+
+    .lightbox-counter {
+      color: var(--brass-gold);
+      font-weight: 700;
+    }
+
+    .lightbox-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lb-btn {
+      height: 40px;
+      min-width: 40px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(46, 64, 48, 0.9);
+      border: 1px solid var(--brass-soft);
+      color: var(--ivory-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: var(--font-tech);
+      font-size: 0.74rem;
+      font-weight: 600;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .lb-btn:hover {
+      background: var(--brass-gold);
+      color: var(--military-deep);
+    }
+
+    .lightbox-stage {
+      position: relative;
+      width: 100%;
+      max-height: 74vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--military-surface);
+      border: 1px solid var(--hairline-light);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .lightbox-stage img {
+      max-height: 74vh;
+      max-width: 100%;
+      width: auto;
+      object-fit: contain;
+      transition: transform 280ms var(--ease-out-expo);
+    }
+
+    .lightbox-stage img.is-zoomed {
+      transform: scale(1.45);
+      cursor: zoom-out;
+    }
+
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(29, 43, 31, 0.85);
+      border: 1px solid var(--brass-soft);
+      color: var(--ivory-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .lb-nav:hover {
+      background: var(--brass-gold);
+      color: var(--military-deep);
+    }
+
+    .lb-prev { left: 14px; }
+    .lb-next { right: 14px; }
+
+    .lightbox-caption {
+      margin: 14px 0 0;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--ivory-light);
+      text-align: center;
+      max-width: 780px;
+    }
+
+    /* Reduced Motion Compliance */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-animate, .reveal-media, .photo-frame img, .lightbox-stage img {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- 1. HERO SECTION                                                       -->
+  <!-- ===================================================================== -->
+  <section id="hero" class="hero">
+    <div class="hero-media">
+      <div class="hero-cover">
+        <img src="./public/assets/aistudio/XCB-01_ta_i_Le___ky__nie__m_80_na_m_Ca_ch_ma_ng_tha_ng_8_va__Quo__c_kha_nh_2_9_2025._A_nh_HOA_NG_TRIE__U_4f460662.jpg"
+             alt="Xe chiến đấu bộ binh XCB-01 tại Lễ kỷ niệm 80 năm Cách mạng tháng 8 và Quốc khánh 2/9/2025. Ảnh: HOÀNG TRIỀU"
+             fetchpriority="high"
+             decoding="async"
+             referrerpolicy="no-referrer" />
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+    </div>
+
+    <div class="hero-content">
+      <p class="hero-series-kicker hero-animate">CÔNG NGHIỆP QUỐC PHÒNG VIỆT NAM - SỨC MẠNH NỘI LỰC</p>
+      <div class="hero-animate">
+        <span class="hero-part-tag">BÀI 2</span>
+      </div>
+      <h1 class="hero-title hero-animate">Những chiến xa<br />nâng tầm trí tuệ Việt</h1>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. SAPO                                                               -->
+  <!-- ===================================================================== -->
+  <section class="sapo-section" aria-label="Dẫn nhập bài viết">
+    <div class="sapo-card">
+      <span class="plus-mark pm-tl" aria-hidden="true">+</span>
+      <span class="plus-mark pm-tr" aria-hidden="true">+</span>
+
+      <div class="sapo-upper">
+        <div class="sapo-ornament" aria-hidden="true">
+          <span class="bar"></span>
+          <span class="diamond"></span>
+          <span class="line"></span>
+        </div>
+        <p class="sapo-lead box-justify">
+          <span class="sapo-drop">N</span>ếu một khẩu súng bộ binh được hợp thành từ hàng trăm chi tiết với độ chính xác cao thì một chiến xa là “hệ thống của nhiều hệ thống”. Chế tạo được từng cấu phần chưa đồng nghĩa với làm chủ được cả cỗ máy. Bằng trí tuệ tập thể, những người lính quân giới Việt Nam đang từng bước làm chủ công nghệ tích hợp, tiến xa hơn trong nghiên cứu, thiết kế và phát triển những nền tảng phương tiện chiến đấu mới.
+        </p>
+      </div>
+
+      <div class="sapo-highlight armor-grid">
+        <span class="plus-mark pm-br" aria-hidden="true">+</span>
+        <p class="box-justify">
+          Xe chiến đấu bộ binh XCB-01, xe thiết giáp chở quân chiến đấu XTC-03, xe tăng hạng nhẹ T-1… là những sản phẩm tiêu biểu cho năng lực tự chủ ấy.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. MAIN ARTICLE BODY                                                  -->
+  <!-- ===================================================================== -->
+  <main>
+
+    <!-- =================================================================== -->
+    <!-- MỤC 1: Trí tuệ tập thể thành hình trên XCB-01                       -->
+    <!-- =================================================================== -->
+    <section id="xcb-01" class="chapter-section">
+      <div class="container-editorial">
+        <div class="chapter-banner">
+          <span class="plus-mark pm-tl" aria-hidden="true">+</span>
+          <span class="plus-mark pm-tr" aria-hidden="true">+</span>
+          <span class="plus-mark pm-bl" aria-hidden="true">+</span>
+          <span class="plus-mark pm-br" aria-hidden="true">+</span>
+          <h2 class="chapter-heading">Trí tuệ tập thể thành hình trên XCB-01</h2>
+          <div class="chapter-underline" aria-hidden="true">
+            <span class="u-side"></span>
+            <span class="u-mid"></span>
+            <span class="u-side"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-bleed Photo: XCB-01 hợp luyện -->
+      <figure class="photo-figure container-wide">
+        <div class="photo-frame aspect-16-9 reveal-media"
+             data-lightbox
+             data-src="./public/assets/aistudio/XCB-01_ho__p_luye__n__chua__n_bi__cho_Le___ky__nie__m_80_na_m_Ca_ch_ma_ng_tha_ng_8_va__Quo__c_kha_nh_2_9_2025._A_nh_HOA_NG_TRIE__U_ea8ee14d.jpg"
+             data-caption="XCB-01 hợp luyện, chuẩn bị cho Lễ kỷ niệm 80 năm Cách mạng tháng 8 và Quốc khánh 2/9/2025. Ảnh: HOÀNG TRIỀU">
+          <img src="./public/assets/aistudio/XCB-01_ho__p_luye__n__chua__n_bi__cho_Le___ky__nie__m_80_na_m_Ca_ch_ma_ng_tha_ng_8_va__Quo__c_kha_nh_2_9_2025._A_nh_HOA_NG_TRIE__U_ea8ee14d.jpg"
+               alt="XCB-01 hợp luyện, chuẩn bị cho Lễ kỷ niệm 80 năm Cách mạng tháng 8 và Quốc khánh 2/9/2025. Ảnh: HOÀNG TRIỀU"
+               loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+        </div>
+        <figcaption class="photo-caption">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          <span>XCB-01 hợp luyện, chuẩn bị cho Lễ kỷ niệm 80 năm Cách mạng tháng 8 và Quốc khánh 2/9/2025. Ảnh: HOÀNG TRIỀU</span>
+        </figcaption>
+      </figure>
+
+      <!-- Paragraph 1 + Counter >30 + Paragraph 2 -->
+      <div class="container-prose article-prose">
+        <p class="drop-cap">
+          Trong nhiều thập niên qua, Quân đội nhân dân Việt Nam sử dụng các dòng xe chiến đấu bộ binh, xe bọc thép từ thời Liên Xô viện trợ hoặc thu được sau chiến tranh. Năm 2022, Tổng cục Công nghiệp Quốc phòng (Bộ Quốc phòng) triển khai dự án nghiên cứu, phát triển xe chiến đấu bộ binh XCB-01 với sự tham gia của nhiều cơ quan, đơn vị trong và ngoài Tổng cục. Đây là nhiệm vụ có ý nghĩa quan trọng về chính trị, quân sự và khoa học - công nghệ. Sau 3 năm, XCB-01 được phát triển thành công, là xe chiến đấu bộ binh đầu tiên do Việt Nam tự chủ nghiên cứu, thiết kế và chế tạo. Theo Tổng cục Công nghiệp Quốc phòng, XCB-01 là tổ hợp vũ khí hiện đại, hội tụ công nghệ của hơn 30 chuyên ngành kỹ thuật quân sự với vai trò là xe chiến đấu cơ động bộ binh, có khả năng đột kích tiêu diệt mục tiêu quan trọng của đối phương.
+        </p>
+
+        <div class="stat-banner armor-grid">
+          <span class="stat-banner-label">Hội tụ công nghệ kỹ thuật quân sự trên XCB-01</span>
+          <div class="stat-banner-value">
+            <span class="stat-number-lg tabular-nums counter-up" data-target="30" data-prefix="&gt; ">&gt; 30</span>
+            <span style="font-size: 0.9rem; font-weight: 500;">chuyên ngành</span>
+          </div>
+        </div>
+
+        <p>
+          Nhà máy Z189 được giao nhiệm vụ chủ trì sản xuất thân xe và một số cụm, bộ phận đồng bộ, tổng lắp, nghiệm thu xe XCB-01. Đã có những hoài nghi khi Z189 đảm đương một nhiệm vụ quá mới, quy mô lớn và không phải sở trường của nhà máy. Bởi lẽ, Z189 có truyền thống đóng tàu, hệ thống trang thiết bị cũng chủ yếu phục vụ lĩnh vực này, trong khi XCB-01 là sản phẩm hoàn toàn mới đối với cả nhà máy và ngành công nghiệp quốc phòng Việt Nam. Thượng tá Lê Quang Hợp, Phó Giám đốc Nhà máy Z189, chia sẻ, quá trình triển khai nghiên cứu, sản xuất XCB-01 diễn ra dưới áp lực lớn về tiến độ. Với vai trò đơn vị chủ trì tổng lắp, nhà máy chủ động bố trí mặt bằng, tận dụng tối đa dây chuyền, trang thiết bị hiện có của ngành đóng tàu để… chế tạo xe, đồng thời bổ sung những điều kiện cần thiết phục vụ sản xuất.
+        </p>
+      </div>
+
+      <!-- Bento 3 ảnh: Hạ tầng Nhà máy Z189 -->
+      <div class="container-wide media-block">
+        <div class="bento-3">
+          <div class="photo-frame bento-3-main reveal-media"
+               data-lightbox
+               data-src="./public/assets/aistudio/Toa_n_ca_nh_nha__ma_y_Z189._a_nh_Hoa_ng_Trie__u_1_26a49d78.jpg"
+               data-caption="Toàn cảnh Nhà máy Z189 — đơn vị có truyền thống đóng tàu quân sự được giao chủ trì tổng lắp XCB-01. Ảnh: HOÀNG TRIỀU">
+            <img src="./public/assets/aistudio/Toa_n_ca_nh_nha__ma_y_Z189._a_nh_Hoa_ng_Trie__u_1_26a49d78.jpg"
+                 alt="Toàn cảnh Nhà máy Z189. Ảnh: HOÀNG TRIỀU"
+                 loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+          </div>
+          <div class="bento-3-right">
+            <div class="photo-frame aspect-16-10 reveal-media"
+                 data-lightbox
+                 data-src="./public/assets/aistudio/Hoa_t__o__ng_sa_n_xua__t_sa_n_pha__m_kinh_te___ta_i_nha__ma_y_Z189._a_nh_Hoa_ng_Trie__u_c1e322d6.jpg"
+                 data-caption="Hoạt động sản xuất sản phẩm kinh tế tại Nhà máy Z189. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/assets/aistudio/Hoa_t__o__ng_sa_n_xua__t_sa_n_pha__m_kinh_te___ta_i_nha__ma_y_Z189._a_nh_Hoa_ng_Trie__u_c1e322d6.jpg"
+                   alt="Hoạt động sản xuất sản phẩm kinh tế tại Nhà máy Z189. Ảnh: HOÀNG TRIỀU"
+                   loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+            </div>
+            <div class="photo-frame aspect-16-10 reveal-media"
+                 data-lightbox
+                 data-src="./public/assets/aistudio/Co_ng_nha_n_Nha__ma_y_Z189_su___du_ng_he___tho__ng_ma_y_mo_c_hie__n__a_i_trong_thi_co_ng_ta_u_qua_n_su__._A_nh_HOA_NG_TRIE__U_2_11bbf1b7.jpg"
+                 data-caption="Công nhân Nhà máy Z189 sử dụng hệ thống máy móc hiện đại trong thi công tàu quân sự. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/assets/aistudio/Co_ng_nha_n_Nha__ma_y_Z189_su___du_ng_he___tho__ng_ma_y_mo_c_hie__n__a_i_trong_thi_co_ng_ta_u_qua_n_su__._A_nh_HOA_NG_TRIE__U_2_11bbf1b7.jpg"
+                   alt="Công nhân Nhà máy Z189 sử dụng hệ thống máy móc hiện đại trong thi công tàu quân sự. Ảnh: HOÀNG TRIỀU"
+                   loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+            </div>
+          </div>
+        </div>
+        <p class="photo-caption">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          <span>Toàn cảnh hạ tầng đóng tàu, sản xuất sản phẩm kinh tế và hệ thống máy móc hiện đại tại Nhà máy Z189. Ảnh: HOÀNG TRIỀU</span>
+        </p>
+      </div>
+
+      <!-- Box trích dẫn đặc biệt: Thượng tá Lê Quang Hợp -->
+      <div class="container-wide">
+        <div class="quote-card armor-grid">
+          <span class="plus-mark pm-tl" aria-hidden="true">+</span>
+          <span class="plus-mark pm-tr" aria-hidden="true">+</span>
+          <span class="plus-mark pm-bl" aria-hidden="true">+</span>
+          <span class="plus-mark pm-br" aria-hidden="true">+</span>
+          <div class="quote-grid">
+            <figure class="quote-figure">
+              <div class="photo-frame quote-photo reveal-media"
+                   data-lightbox
+                   data-src="./public/assets/aistudio/Thu_o__ng_ta__Le__Quang_Ho__p__Pho__Gia_m__o__c_Nha__ma_y_Z189._A_NH_HOA_NG_TRIE__U_1_44774b70.jpg"
+                   data-caption="Thượng tá Lê Quang Hợp, Phó Giám đốc Nhà máy Z189. Ảnh: HOÀNG TRIỀU">
+                <img src="./public/assets/aistudio/Thu_o__ng_ta__Le__Quang_Ho__p__Pho__Gia_m__o__c_Nha__ma_y_Z189._A_NH_HOA_NG_TRIE__U_1_44774b70.jpg"
+                     alt="Thượng tá Lê Quang Hợp, Phó Giám đốc Nhà máy Z189. Ảnh: HOÀNG TRIỀU"
+                     loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+              </div>
+            </figure>
+            <div class="quote-panel">
+              <svg class="quote-mark" width="42" height="42" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+              </svg>
+              <blockquote class="quote-text box-justify">
+                “Đây là lần đầu tiên Việt Nam tự chủ nghiên cứu, thiết kế, chế tạo hoàn chỉnh một dòng xe chiến đấu bộ binh tích hợp nhiều hệ thống phức tạp, đòi hỏi độ chính xác và tính đồng bộ rất cao. Thành công của dự án là kết quả của sự hợp lực, phát huy trí tuệ tập thể của nhiều đơn vị trong và ngoài quân đội, trong đó có các nhà máy Z189, Z125, Z115, Z127, Z175, Z199, Viện Cơ giới thuộc Tổng cục Hậu cần - Kỹ thuật…”
+              </blockquote>
+              <div class="quote-signature">
+                <div>
+                  <div class="quote-author-name">Thượng tá Lê Quang Hợp</div>
+                  <p class="quote-author-role">Phó Giám đốc Nhà máy Z189</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Đoạn 3: Thiếu tá Nguyễn Văn Thuận -->
+      <div class="container-prose article-prose">
+        <p>
+          Khi đó, Thiếu tá Nguyễn Văn Thuận, Trợ lý Phòng Kỹ thuật công nghệ, Trưởng ban Công nghệ xe quân sự, Nhà máy Z189, cùng đồng đội bắt tay vào khảo sát dòng xe mẫu BMP-1, nghiên cứu tài liệu nước ngoài, từng bước hình thành phương án thiết kế XCB-01 có cấu hình tính năng chiến - kỹ thuật vừa đáp ứng yêu cầu hiện đại hóa, vừa phù hợp với điều kiện tác chiến và địa hình Việt Nam. Khi bản vẽ được chuyển xuống nhà máy, bộ phận thiết kế và công nghệ tiếp tục hoàn thiện ngay trong quá trình sản xuất. Những vấn đề phát sinh liên tiếp khiến những người tham gia dự án nhiều đêm không thể chợp mắt. “Chế tạo từng cụm bộ phận đã khó, nhưng việc tích hợp hàng loạt hệ thống phức tạp lại với nhau để xe vận hành mượt mà, đạt đúng các tiêu chí phê duyệt là một thách thức lớn. Một sản phẩm phức tạp và mới mẻ đến bỡ ngỡ khiến khó khăn tăng lên gấp bội”, Thiếu tá Nguyễn Văn Thuận kể lại.
+        </p>
+
+        <aside class="pull-quote">
+          <p>“Chế tạo từng cụm bộ phận đã khó, nhưng việc tích hợp hàng loạt hệ thống phức tạp lại với nhau để xe vận hành mượt mà là một thách thức lớn.”</p>
+          <cite>— Thiếu tá Nguyễn Văn Thuận, Trưởng ban Công nghệ xe quân sự, Nhà máy Z189</cite>
+        </aside>
+      </div>
+
+      <!-- Cụm 3 ảnh: Phòng Kỹ thuật công nghệ Z189 thiết kế (bố cục 3 cột nổi bật ảnh giữa) -->
+      <div class="container-wide media-block">
+        <div class="triptych-editorial">
+          <div class="photo-frame triptych-side reveal-media"
+               data-lightbox
+               data-src="./public/assets/aistudio/4T7A9470_5f2bda26.jpg"
+               data-caption="Cán bộ Phòng Kỹ thuật công nghệ Z189 nghiên cứu, hiệu chỉnh thiết kế trên hệ thống máy tính chuyên dụng. Ảnh: HOÀNG TRIỀU">
+            <img src="./public/assets/aistudio/4T7A9470_5f2bda26.jpg"
+                 alt="Cán bộ Phòng Kỹ thuật công nghệ Z189 thiết kế trên máy tính. Ảnh: HOÀNG TRIỀU"
+                 style="object-position: 46% 35%;"
+                 loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+          </div>
+          <div class="photo-frame triptych-center reveal-media"
+               data-lightbox
+               data-src="./public/assets/aistudio/Ca_c_ca_n_bo___Pho_ng_ky__thua__t_co_ng_nghe___Z189_u__ng_du_ng_co_ng_nghe___tie_n_tie__n_trong_thie__t_ke____go_p_pha__n_ta_o_ra_ca_c_sa_n_pha__m_quo__c_pho_ng__kinh_te___cha__t_lu_o__ng__hie__n__a_i._A_nh_HOA_NG_TRIE__U_8_83d28ec0.jpg"
+               data-caption="Các cán bộ Phòng kỹ thuật công nghệ Z189 trao đổi phương án thiết kế trên mô hình số 3D. Ảnh: HOÀNG TRIỀU">
+            <img src="./public/assets/aistudio/Ca_c_ca_n_bo___Pho_ng_ky__thua__t_co_ng_nghe___Z189_u__ng_du_ng_co_ng_nghe___tie_n_tie__n_trong_thie__t_ke____go_p_pha__n_ta_o_ra_ca_c_sa_n_pha__m_quo__c_pho_ng__kinh_te___cha__t_lu_o__ng__hie__n__a_i._A_nh_HOA_NG_TRIE__U_8_83d28ec0.jpg"
+                 alt="Cán bộ Phòng kỹ thuật công nghệ Z189 trao đổi bản vẽ. Ảnh: HOÀNG TRIỀU"
+                 style="object-position: 48% 38%;"
+                 loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+          </div>
+          <div class="photo-frame triptych-side reveal-media"
+               data-lightbox
+               data-src="./public/assets/aistudio/Ca_c_ca_n_bo___Pho_ng_ky__thua__t_co_ng_nghe___Z189_u__ng_du_ng_co_ng_nghe___tie_n_tie__n_trong_thie__t_ke____go_p_pha__n_ta_o_ra_ca_c_sa_n_pha__m_quo__c_pho_ng__kinh_te___cha__t_lu_o__ng__hie__n__a_i._A_nh_HOA_NG_TRIE__U_2_02bf3a13.jpg"
+               data-caption="Kỹ sư Phòng kỹ thuật công nghệ Z189 kiểm tra mô phỏng hệ thống trên phần mềm thiết kế chuyên dụng. Ảnh: HOÀNG TRIỀU">
+            <img src="./public/assets/aistudio/Ca_c_ca_n_bo___Pho_ng_ky__thua__t_co_ng_nghe___Z189_u__ng_du_ng_co_ng_nghe___tie_n_tie__n_trong_thie__t_ke____go_p_pha__n_ta_o_ra_ca_c_sa_n_pha__m_quo__c_pho_ng__kinh_te___cha__t_lu_o__ng__hie__n__a_i._A_nh_HOA_NG_TRIE__U_2_02bf3a13.jpg"
+                 alt="Kỹ sư Phòng kỹ thuật công nghệ Z189 kiểm tra mô phỏng thiết kế. Ảnh: HOÀNG TRIỀU"
+                 style="object-position: 42% 35%;"
+                 loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+          </div>
+        </div>
+        <p class="photo-caption">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          <span>Các cán bộ Phòng Kỹ thuật công nghệ Z189 ứng dụng công nghệ tiên tiến trong thiết kế, góp phần tạo ra các sản phẩm quốc phòng, kinh tế chất lượng, hiện đại. Ảnh: HOÀNG TRIỀU</span>
+        </p>
+      </div>
+
+      <!-- Đoạn 4 -->
+      <div class="container-prose article-prose">
+        <p>
+          Thách thức lớn hơn nằm ở năng lực tích hợp, làm sao để những phân hệ được nghiên cứu, chế tạo riêng biệt có thể “nói chuyện” với nhau, vận hành đồng bộ trong một chỉnh thể. Những yêu cầu về tính tương thích, độ tin cậy và khả năng vận hành ổn định trong môi trường khắc nghiệt khiến công việc tổng lắp trở thành một nhiệm vụ khoa học - công nghệ thực sự phức tạp. Theo lãnh đạo nhà máy, Z189 giữ vai trò nòng cốt trong chế tạo thân vỏ và khung gầm cơ sở của xe XCB-01. Đây là những bộ phận then chốt quyết định khả năng cơ động, độ bền kết cấu và mức độ bảo vệ của phương tiện. Thân vỏ xe XCB-01 dùng để bố trí và bảo vệ kíp xe và bộ binh, trang thiết bị, cơ cấu và các hệ thống của xe, do đó vỏ giáp của xe đòi hỏi khả năng chống chịu cao trước hỏa lực xuyên giáp, mảnh đạn và sức ép từ môi trường chiến trường hiện đại. Để đáp ứng đúng yêu cầu kỹ thuật khắt khe ấy, Nhà máy Z189 đã đầu tư hệ thống dây chuyền cắt, uốn, hàn và xử lý nhiệt kim loại tiên tiến, ứng dụng máy móc CNC hiện đại. Dù vậy, khó có máy móc nào thay thế được đôi tay lành nghề và tư duy sáng tạo của người lính thợ.
+        </p>
+      </div>
+
+      <!-- Cụm 2 ảnh bất đối xứng: Dây chuyền robot hàn & sản xuất tại Z189 -->
+      <div class="container-wide media-block">
+        <div class="pair-asymmetric">
+          <div class="photo-frame pair-asymmetric-lead reveal-media"
+               data-lightbox
+               data-src="./public/assets/aistudio/Hoa_t__o__ng_sa_n_xua__t_ta_i_nha__ma_y_Z189._a_nh_Hoa_ng_Trie__u_5_2f25af9f.jpg"
+               data-caption="Kỹ sư, công nhân Z189 điều khiển dây chuyền robot hàn tự động. Ảnh: HOÀNG TRIỀU">
+            <img src="./public/assets/aistudio/Hoa_t__o__ng_sa_n_xua__t_ta_i_nha__ma_y_Z189._a_nh_Hoa_ng_Trie__u_5_2f25af9f.jpg"
+                 alt="Kỹ sư, công nhân Z189 điều khiển dây chuyền robot hàn tự động. Ảnh: HOÀNG TRIỀU"
+                 style="object-position: 50% 35%;"
+                 loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+          </div>
+          <div class="photo-frame pair-asymmetric-side reveal-media"
+               data-lightbox
+               data-src="./public/assets/aistudio/Hoa_t__o__ng_sa_n_xua__t_ta_i_Nha__ma_y_Z189._A_nh_HOA_NG_TRIE__U_7_f3eef05d.jpg"
+               data-caption="Kiểm tra chất lượng gia công tại phân xưởng Nhà máy Z189. Ảnh: HOÀNG TRIỀU">
+            <img src="./public/assets/aistudio/Hoa_t__o__ng_sa_n_xua__t_ta_i_Nha__ma_y_Z189._A_nh_HOA_NG_TRIE__U_7_f3eef05d.jpg"
+                 alt="Kiểm tra chất lượng gia công tại phân xưởng Nhà máy Z189. Ảnh: HOÀNG TRIỀU"
+                 style="object-position: 56% 32%;"
+                 loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+          </div>
+        </div>
+        <p class="photo-caption">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          <span>Hoạt động sản xuất với dây chuyền robot hàn và máy móc hiện đại tại Nhà máy Z189. Ảnh: HOÀNG TRIỀU</span>
+        </p>
+      </div>
+
+      <!-- Profile Spotlight Card: Thiếu tá QNCN Phạm Văn Dũng -->
+      <div class="container-editorial">
+        <div class="spotlight-card">
+          <div class="spotlight-grid">
+            <div class="photo-frame spotlight-media reveal-media"
+                 data-lightbox
+                 data-src="./public/assets/aistudio/Thi_u_t__qu_n_nh_n_chuy_n_nghi_p_Ph_m_V_n_D_ng__T__tr__ng_T__m_y_c_ng_c___Ph_n_x__ng_Gia_c_ng_c__kh___Nh__m_y_Z189.__nh_HO_NG_TRI_U_46b46bff.jpg"
+                 data-caption="Thiếu tá quân nhân chuyên nghiệp Phạm Văn Dũng, Tổ trưởng Tổ máy công cụ, Phân xưởng Gia công cơ khí, Nhà máy Z189. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/assets/aistudio/Thi_u_t__qu_n_nh_n_chuy_n_nghi_p_Ph_m_V_n_D_ng__T__tr__ng_T__m_y_c_ng_c___Ph_n_x__ng_Gia_c_ng_c__kh___Nh__m_y_Z189.__nh_HO_NG_TRI_U_46b46bff.jpg"
+                   alt="Thiếu tá quân nhân chuyên nghiệp Phạm Văn Dũng. Ảnh: HOÀNG TRIỀU"
+                   loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+            </div>
+            <div class="spotlight-body">
+              <h3 class="spotlight-name">Thiếu tá QNCN Phạm Văn Dũng</h3>
+              <p class="spotlight-role">Tổ trưởng Tổ máy công cụ, Phân xưởng Gia công cơ khí, Nhà máy Z189</p>
+              <blockquote class="spotlight-quote">
+                “Với những chi tiết đòi hỏi độ chính xác cực cao hoặc biên dạng đặc biệt mà phần mềm lập trình sẵn không đáp ứng được, tôi chủ động viết lại câu lệnh, ‘lừa máy’ để máy gia công đúng theo ý đồ kỹ thuật.”
+              </blockquote>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Đoạn 5 -->
+      <div class="container-prose article-prose">
+        <p>
+          Sau 16 năm gắn bó với nhà máy, Thiếu tá quân nhân chuyên nghiệp Phạm Văn Dũng, Phân xưởng Gia công cơ khí, cùng tổ máy công cụ trực tiếp đảm nhiệm nhiều phần việc liên quan đến thân vỏ, tấm vách và cửa hậu bộ binh của xe XCB-01. “Thân vỏ là yếu tố ban đầu, giống như khi xây một ngôi nhà hay làm một con tàu, phần vỏ chính là phần kết cấu để tích hợp các hệ thống trang thiết bị”, anh Dũng ví von. Trong khi đó, cửa hậu bộ binh đòi hỏi độ chính xác tuyệt đối vì vai trò quan trọng khi xe hoạt động trên chiến trường. Khi xe bơi, lội, cửa hậu bộ binh đóng vai trò chống ngập. Nếu độ kín không bảo đảm, độ chính xác gia công không cao, xe có thể bị rò rỉ nước, ảnh hưởng đến kíp xe cũng như tất cả các thiết bị trên xe. Chính vì quan trọng, một số chi tiết của cửa hậu bộ binh được yêu cầu thay đổi, cải tiến, làm đi làm lại nhiều lần ngay cả khi sản phẩm đã sắp hoàn thiện. “Với những chi tiết đòi hỏi độ chính xác cực cao hoặc biên dạng đặc biệt mà phần mềm lập trình sẵn không đáp ứng được, tôi chủ động viết lại câu lệnh, “lừa máy” để máy gia công đúng theo ý đồ kỹ thuật. Đến khi đi được hết chặng đường, tôi mới cảm thấy hết áp lực”, anh Dũng chia sẻ.
+        </p>
+      </div>
+
+      <!-- Diptych 2 ảnh: Xưởng cơ khí Z189 -->
+      <div class="container-wide media-block">
+        <div class="grid-2">
+          <div class="photo-frame aspect-4-3 reveal-media"
+               data-lightbox
+               data-src="./public/assets/aistudio/Co_ng_nha_n_xu_o__ng_co__khi__Nha__ma_y_Z189_trong_gio___sa_ng_xua__t._A_nh_HOA_NG_TRIE__U_3_40002e07.jpg"
+               data-caption="Công nhân xưởng cơ khí Nhà máy Z189 trong giờ sản xuất. Ảnh: HOÀNG TRIỀU">
+            <img src="./public/assets/aistudio/Co_ng_nha_n_xu_o__ng_co__khi__Nha__ma_y_Z189_trong_gio___sa_ng_xua__t._A_nh_HOA_NG_TRIE__U_3_40002e07.jpg"
+                 alt="Công nhân xưởng cơ khí Nhà máy Z189 trong giờ sản xuất. Ảnh: HOÀNG TRIỀU"
+                 loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+          </div>
+          <div class="photo-frame aspect-4-3 reveal-media"
+               data-lightbox
+               data-src="./public/assets/aistudio/Co_ng_nha_n_xu_o__ng_co__khi__Nha__ma_y_Z189_trong_gio___sa_ng_xua__t._A_nh_HOA_NG_TRIE__U_9_306c6c9b.jpg"
+               data-caption="Công nhân xưởng cơ khí Nhà máy Z189 gia công chi tiết chính xác. Ảnh: HOÀNG TRIỀU">
+            <img src="./public/assets/aistudio/Co_ng_nha_n_xu_o__ng_co__khi__Nha__ma_y_Z189_trong_gio___sa_ng_xua__t._A_nh_HOA_NG_TRIE__U_9_306c6c9b.jpg"
+                 alt="Công nhân xưởng cơ khí Nhà máy Z189 gia công chi tiết chính xác. Ảnh: HOÀNG TRIỀU"
+                 loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+          </div>
+        </div>
+        <p class="photo-caption">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          <span>Công nhân Xưởng cơ khí Nhà máy Z189 trong giờ sản xuất. Ảnh: HOÀNG TRIỀU</span>
+        </p>
+      </div>
+
+      <!-- Đoạn 6 -->
+      <div class="container-prose article-prose">
+        <p>
+          XCB-01 có hình dáng bên ngoài khá tương đồng với xe chiến đấu bộ binh BMP-1 (Liên Xô chế tạo), nhưng khả năng bảo vệ được nâng cao và hệ thống vũ khí được nâng cấp vượt trội. Xe trang bị hỏa lực mạnh với sự kết hợp pháo nòng trơn 73mm, súng máy phòng không 12,7mm, súng máy 7,62mm PKT, tên lửa chống tăng B72, dàn phóng đạn khói. Ngoài ra còn có các hệ thống phòng vệ hiện đại như cảnh báo laser và chống tác nhân hóa học, phóng xạ. Hệ thống vũ khí hiện đại này là sản phẩm đầu tiên chế tạo trong nước, do Nhà máy Z125 đảm nhận gia công, chế tạo.
+        </p>
+      </div>
+
+      <!-- Cụm 3 ảnh Nhà máy Z125 -->
+      <div class="container-wide media-block">
+        <div class="stack-gap">
+          <div class="photo-frame aspect-21-9 reveal-media"
+               data-lightbox
+               data-src="./public/assets/aistudio/Da_y_chuye__n_sa_n_xua__t_hie__n__a_i_ta_i_Xu_o__ng_Gia_co_ng_co__khi__Nha__ma_y_Z125._A_NH_HOA_NG_TRIE__U_3_5587f65f.JPG"
+               data-caption="Dây chuyền sản xuất hiện đại tại Xưởng Gia công cơ khí Nhà máy Z125. Ảnh: HOÀNG TRIỀU">
+            <img src="./public/assets/aistudio/Da_y_chuye__n_sa_n_xua__t_hie__n__a_i_ta_i_Xu_o__ng_Gia_co_ng_co__khi__Nha__ma_y_Z125._A_NH_HOA_NG_TRIE__U_3_5587f65f.JPG"
+                 alt="Dây chuyền sản xuất hiện đại tại Xưởng Gia công cơ khí Nhà máy Z125. Ảnh: HOÀNG TRIỀU"
+                 loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+          </div>
+          <div class="grid-2" style="gap: 14px;">
+            <div class="photo-frame aspect-4-3 reveal-media"
+                 data-lightbox
+                 data-src="./public/assets/aistudio/Co_ng_nha_n_Nha__ma_y_Z125_kie__m_tra_ky__thua__t_su_ng_SPG-9.A_nh_HOA_NG_TRIE__U_3_9ef40ffb.jpg"
+                 data-caption="Công nhân Nhà máy Z125 kiểm tra kỹ thuật súng SPG-9. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/assets/aistudio/Co_ng_nha_n_Nha__ma_y_Z125_kie__m_tra_ky__thua__t_su_ng_SPG-9.A_nh_HOA_NG_TRIE__U_3_9ef40ffb.jpg"
+                   alt="Công nhân Nhà máy Z125 kiểm tra kỹ thuật súng SPG-9. Ảnh: HOÀNG TRIỀU"
+                   loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+            </div>
+            <div class="photo-frame aspect-4-3 reveal-media"
+                 data-lightbox
+                 data-src="./public/assets/aistudio/Co_ng_nha_n_Nha__ma_y_Z125_la__p_cu_m__ie__n__pha_t_hoa___gia__ki_nh_nga__m_SPG-9.A_nh_HOA_NG_TRIE__U_6_efcb7596.jpg"
+                 data-caption="Công nhân Nhà máy Z125 lắp cụm điện, phát hoả, giá kính ngắm SPG-9. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/assets/aistudio/Co_ng_nha_n_Nha__ma_y_Z125_la__p_cu_m__ie__n__pha_t_hoa___gia__ki_nh_nga__m_SPG-9.A_nh_HOA_NG_TRIE__U_6_efcb7596.jpg"
+                   alt="Công nhân Nhà máy Z125 lắp cụm điện, phát hoả, giá kính ngắm SPG-9. Ảnh: HOÀNG TRIỀU"
+                   loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+            </div>
+          </div>
+        </div>
+        <p class="photo-caption">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          <span>Dây chuyền sản xuất hiện đại và công nhân Nhà máy Z125 kiểm tra kỹ thuật, lắp ráp cụm chi tiết vũ khí. Ảnh: HOÀNG TRIỀU</span>
+        </p>
+      </div>
+
+      <!-- HỒ SƠ KHÍ TÀI 01: XCB-01 -->
+      <div class="container-editorial">
+        <article class="dossier-card armor-grid">
+          <span class="plus-mark pm-tl" aria-hidden="true">+</span>
+          <span class="plus-mark pm-tr" aria-hidden="true">+</span>
+          <span class="plus-mark pm-bl" aria-hidden="true">+</span>
+          <span class="plus-mark pm-br" aria-hidden="true">+</span>
+
+          <div class="dossier-body">
+            <div class="dossier-head">
+              <div>
+                <h3 class="dossier-title">Xe chiến đấu bộ binh <span>XCB-01</span></h3>
+              </div>
+            </div>
+
+            <div class="kpi-grid-4">
+              <div class="kpi-cell">
+                <div class="kpi-label">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="5" r="3"/><path d="M6.5 8a2 2 0 0 0-1.9 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.9-2.5L19.4 9.46A2 2 0 0 0 17.5 8Z"/></svg>
+                  <span>Khối lượng</span>
+                </div>
+                <div class="kpi-val tabular-nums">
+                  <span class="counter-up" data-target="14.85" data-decimals="2">14,85</span><span class="kpi-unit">tấn</span>
+                </div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-label">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  <span>Quân số</span>
+                </div>
+                <div class="kpi-val">
+                  3 <span class="kpi-small">kíp lái</span> + 8 <span class="kpi-small">chiến sĩ</span>
+                </div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-label">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
+                  <span>Cơ động</span>
+                </div>
+                <div class="kpi-val" style="font-size: 1.2rem;">Bánh xích &amp; Bơi nước</div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-label">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
+                  <span>Pháo chính</span>
+                </div>
+                <div class="kpi-val tabular-nums">73<span class="kpi-unit">mm</span></div>
+              </div>
+            </div>
+
+            <p class="dossier-prose box-justify">
+              Xe chiến đấu bộ binh XCB-01 có khối lượng chiến đấu 14,85 tấn, sử dụng bánh xích, có khả năng cơ động trên nhiều dạng địa hình và bơi nước. Xe có kíp điều khiển 3 người, chở được 8 chiến sĩ cùng trang bị. Kính tiềm vọng cho phép lái xe quan sát khi cửa đóng kín. Xe trang bị hỏa lực mạnh với sự kết hợp pháo nòng trơn 73mm, súng máy phòng không 12,7mm, súng máy 7,62mm PKT, tên lửa chống tăng B72, dàn phóng đạn khói... Ngoài ra còn có các hệ thống phòng vệ hiện đại như cảnh báo laser và chống tác nhân hóa học, phóng xạ.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Đoạn 7 -->
+      <div class="container-prose article-prose">
+        <p>
+          Trong khi ở Z189, những người lính thợ miệt mài với phần thân vỏ và công việc tổng lắp thì tại Nhà máy Z125, các kỹ sư cũng trải qua những tháng ngày căng thẳng không kém khi được giao nhiệm vụ chế tạo hệ thống vũ khí trên xe XCB-01. Trung tá Trần Quốc Khánh, Phó Trưởng phòng Kỹ thuật công nghệ, Nhà máy Z125, cùng đồng đội trực tiếp tham gia chế tạo các cụm thiết bị chính gồm pháo chính 73mm nòng trơn, hệ thống tiếp nạp đạn tự động và phần vỏ tháp pháo; đồng thời phối hợp tổng lắp hoàn chỉnh hệ thống vũ khí. So với BMP-1, hệ thống vũ khí trên XCB-01 có nhiều cải tiến, với súng máy 12,7mm, hệ thống phóng đạn khói phục vụ ngụy trang và khả năng hỗ trợ chiến đấu của bộ binh được nâng cao. “Đây là hệ thống vũ khí rất mới mà lần đầu tiên Nhà máy Z125 thực hiện, chúng tôi rất thiếu trang bị công nghệ phù hợp. Áp lực thời gian và độ phức tạp đè nặng lên tâm trí đội ngũ kỹ sư”, Trung tá Trần Quốc Khánh nhớ lại.
+        </p>
+      </div>
+
+      <!-- Dải chạy số độ phức tạp Z125 -->
+      <div class="container-editorial">
+        <div class="metrics-strip armor-grid">
+          <span class="plus-mark pm-tl" aria-hidden="true">+</span>
+          <span class="plus-mark pm-tr" aria-hidden="true">+</span>
+          <span class="plus-mark pm-bl" aria-hidden="true">+</span>
+          <span class="plus-mark pm-br" aria-hidden="true">+</span>
+          <div class="metrics-strip-title">Bước tiến độ phức tạp chế tạo tại Nhà máy Z125</div>
+          <div class="metrics-3col">
+            <div class="metric-tile">
+              <div class="metric-tile-val tabular-nums">50–60 chi tiết</div>
+              <div class="metric-tile-sub">Vũ khí bộ binh trước đây</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-tile-val gold tabular-nums">200–300 chi tiết</div>
+              <div class="metric-tile-sub">Sản phẩm phức tạp nhất trước đây</div>
+            </div>
+            <div class="metric-tile is-highlight">
+              <div class="metric-tile-val tabular-nums counter-up" data-target="2000" data-prefix="~ " data-separator="." data-suffix=" chi tiết">~ 2.000 chi tiết</div>
+              <div class="metric-tile-sub" style="color: var(--ivory-light); font-weight: 500;">Hệ thống vũ khí trên XCB-01</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Đoạn 8 -->
+      <div class="container-prose article-prose">
+        <p>
+          Trước đây, Nhà máy Z125 chủ yếu sản xuất các loại vũ khí bộ binh có cấu tạo khoảng 50-60 chi tiết; những sản phẩm phức tạp nhất cũng chỉ khoảng 200-300 chi tiết. Thế nhưng, hệ thống vũ khí trên XCB-01 có tới gần 2.000 chi tiết, đặt ra những yêu cầu công nghệ hoàn toàn mới. Khoảng cách giữa vài trăm và gần 2.000 chi tiết cũng phần nào phản ánh sự thay đổi về năng lực tổ chức nghiên cứu, sản xuất và tích hợp hệ thống. Để chuyên môn hóa công việc và giảm áp lực về tiến độ, nhà máy bố trí nhân sự theo từng nhóm phụ trách các cụm thiết bị. Từng cấu phần lần lượt được hoàn thiện, nhưng những khó khăn không lường trước lại xuất hiện trong quá trình tổng lắp. Có những hệ thống tưởng chừng đã hoàn chỉnh, song khi tích hợp lại không thể vận hành theo yêu cầu thiết kế. Hệ thống tiếp đạn tự động là một trường hợp như thế. Đội ngũ kỹ sư, công nhân lại miệt mài tìm nguyên nhân, phát hiện những sai lệch trong quá trình chế tạo, rồi tiếp tục hiệu chỉnh và kiểm tra. Những ngày tháng căng thẳng ấy chỉ thực sự khép lại khi hệ thống vận hành ổn định, đáp ứng các yêu cầu kỹ thuật. Sau mỗi lần phải làm lại, những người lính quân giới tích lũy thêm tri thức, kinh nghiệm, hiểu sâu hơn về mối liên hệ giữa các cấu phần trong một chỉnh thể. Theo Trung tá Trần Quốc Khánh, qua quá trình thực hiện nhiệm vụ, Nhà máy Z125 đã làm chủ thêm nhiều công nghệ chế tạo, tổng lắp và hiệu chỉnh hệ thống vũ khí trên xe XCB-01. Toàn bộ vật tư phục vụ sản xuất cũng được chủ động từ nguồn trong nước.
+        </p>
+      </div>
+
+      <!-- Thẻ mốc thời gian 08-2026 -->
+      <div class="container-editorial">
+        <div class="milestone-box">
+          <div class="milestone-date">
+            <span class="milestone-date-label">Mốc bàn giao</span>
+            <span class="milestone-date-num tabular-nums">08-2026</span>
+          </div>
+          <div>
+            <p class="milestone-text box-justify">
+              Tháng 8-2026, Nhà máy Z189 đã bàn giao 18 xe chiến đấu bộ binh XCB-01 cho các đơn vị sử dụng thử theo kế hoạch. Bước này nhằm đánh giá tính năng kỹ thuật, khả năng vận hành và mức độ đáp ứng yêu cầu nhiệm vụ của phương tiện trong điều kiện sử dụng thực tế.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MỤC 2: Những đêm trắng với XTC-03                                   -->
+    <!-- =================================================================== -->
+    <section id="xtc-03" class="chapter-section chapter-divider">
+      <div class="container-editorial">
+        <div class="chapter-banner">
+          <span class="plus-mark pm-tl" aria-hidden="true">+</span>
+          <span class="plus-mark pm-tr" aria-hidden="true">+</span>
+          <span class="plus-mark pm-bl" aria-hidden="true">+</span>
+          <span class="plus-mark pm-br" aria-hidden="true">+</span>
+          <h2 class="chapter-heading">Những đêm trắng với XTC-03</h2>
+          <div class="chapter-underline" aria-hidden="true">
+            <span class="u-side"></span>
+            <span class="u-mid"></span>
+            <span class="u-side"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Diptych 2 góc toàn cảnh XTC-03 hoàn thiện tại Z111 -->
+      <div class="container-wide media-block" style="margin-top: 0;">
+        <div class="grid-2">
+          <div class="photo-frame aspect-16-10 reveal-media"
+               data-lightbox
+               data-src="./public/assets/aistudio/XTC-03_trong_giai__oa_n_hoa_n_thie__n_ta_i_nha__ma_y_Z111._A_nh_HOA_NG_TRIE__U_1_95699448.jpg"
+               data-caption="XTC-03 trong giai đoạn hoàn thiện tại Nhà máy Z111. Ảnh: HOÀNG TRIỀU">
+            <img src="./public/assets/aistudio/XTC-03_trong_giai__oa_n_hoa_n_thie__n_ta_i_nha__ma_y_Z111._A_nh_HOA_NG_TRIE__U_1_95699448.jpg"
+                 alt="XTC-03 trong giai đoạn hoàn thiện tại Nhà máy Z111. Ảnh: HOÀNG TRIỀU"
+                 loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+          </div>
+          <div class="photo-frame aspect-16-10 reveal-media"
+               data-lightbox
+               data-src="./public/assets/aistudio/XTC-03_trong_giai__oa_n_hoa_n_thie__n_ta_i_nha__ma_y_Z111._A_nh_HOA_NG_TRIE__U_2_9700c63b.jpg"
+               data-caption="XTC-03 trong giai đoạn hoàn thiện tại Nhà máy Z111. Ảnh: HOÀNG TRIỀU">
+            <img src="./public/assets/aistudio/XTC-03_trong_giai__oa_n_hoa_n_thie__n_ta_i_nha__ma_y_Z111._A_nh_HOA_NG_TRIE__U_2_9700c63b.jpg"
+                 alt="XTC-03 trong giai đoạn hoàn thiện tại Nhà máy Z111. Ảnh: HOÀNG TRIỀU"
+                 loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+          </div>
+        </div>
+        <p class="photo-caption">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          <span>Xe thiết giáp chở quân chiến đấu 8x8 XTC-03 trong giai đoạn hoàn thiện tại Nhà máy Z111. Ảnh: HOÀNG TRIỀU</span>
+        </p>
+      </div>
+
+      <!-- Đoạn 9 & 10 -->
+      <div class="container-prose article-prose">
+        <p class="drop-cap">
+          Những ngày cuối tháng 11-2026, phân xưởng chế tạo XTC-03 thuộc Nhà máy Z111 - Tổng cục Công nghiệp Quốc phòng gần như không có phút ngơi nghỉ. Dù giữa trưa hay đêm khuya, tiếng máy móc vang lên không ngớt, những đôi tay lấm lem miệt mài làm việc. Hàng chục kỹ sư, công nhân tập trung cao độ để hoàn thiện cỗ xe chiến đấu nặng 15 tấn. Ở khu vực tổng lắp, không khí như đông đặc khi mọi người dõi theo tháp pháo nhích từng centimet để đồng bộ vào thân xe thiết giáp. Rồi XTC-03 lừng lững di chuyển trước ánh mắt đầy tự hào của những người lính thợ Nhà máy Z111. Nếu XCB-01 thể hiện năng lực nghiên cứu, chế tạo và tích hợp một phương tiện chiến đấu mới trên cơ sở kế thừa nền tảng đã có, thì với XTC-03, những người lính quân giới được giao một nhiệm vụ khác: chủ động nghiên cứu, thiết kế và phát triển một nền tảng phương tiện mới.
+        </p>
+        <p>
+          Tháng 12-2025, Nhà máy Z111 được Tổng cục Công nghiệp Quốc phòng giao nhiệm vụ phối hợp cùng một số đơn vị trong và ngoài Tổng cục, chủ trì dự án nghiên cứu thiết kế và chế tạo xe thiết giáp chở quân chiến đấu 8x8 XTC-03. Toàn bộ quá trình nghiên cứu, thiết kế, chế tạo, tổng lắp và thử nghiệm sơ bộ chỉ gói gọn trong 9 tháng. Với năng lực truyền thống là sản xuất các loại vũ khí bộ binh, các loại pháo nòng có rãnh khương tuyến, việc chuyển sang chủ trì chế tạo một tổ hợp xe thiết giáp phức tạp với thiết kế mới hoàn toàn, là thách thức cho trí tuệ của người lính quân giới xứ Thanh.
+        </p>
+      </div>
+
+      <!-- Grid 2x2: 4 ảnh quy trình lắp hoàn thiện XTC-03 tại Z111 -->
+      <div class="container-wide media-block">
+        <div class="grid-2">
+          <div class="photo-frame aspect-4-3 reveal-media"
+               data-lightbox
+               data-src="./public/assets/aistudio/La__p_hoa_n_thie__n_XTC-03_ta_i_Z111._A_nh_HOA_NG_TRIE__U_12_8ebaf72c.jpg"
+               data-caption="Lắp hoàn thiện XTC-03 tại Z111. Ảnh: HOÀNG TRIỀU">
+            <img src="./public/assets/aistudio/La__p_hoa_n_thie__n_XTC-03_ta_i_Z111._A_nh_HOA_NG_TRIE__U_12_8ebaf72c.jpg"
+                 alt="Lắp hoàn thiện XTC-03 tại Z111. Ảnh: HOÀNG TRIỀU"
+                 loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+          </div>
+          <div class="photo-frame aspect-4-3 reveal-media"
+               data-lightbox
+               data-src="./public/assets/aistudio/La__p_hoa_n_thie__n_XTC-03_ta_i_Z111._A_nh_HOA_NG_TRIE__U_2_d3622265.jpg"
+               data-caption="Cận cảnh hoàn thiện thân xe XTC-03 tại Z111. Ảnh: HOÀNG TRIỀU">
+            <img src="./public/assets/aistudio/La__p_hoa_n_thie__n_XTC-03_ta_i_Z111._A_nh_HOA_NG_TRIE__U_2_d3622265.jpg"
+                 alt="Cận cảnh hoàn thiện thân xe XTC-03 tại Z111. Ảnh: HOÀNG TRIỀU"
+                 loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+          </div>
+          <div class="photo-frame aspect-4-3 reveal-media"
+               data-lightbox
+               data-src="./public/assets/aistudio/La__p_hoa_n_thie__n_XTC-03_ta_i_Z111._A_nh_HOA_NG_TRIE__U_3_9c396fa4.jpg"
+               data-caption="Cụm thiết bị quang điện tử và vũ khí trên tháp pháo XTC-03. Ảnh: HOÀNG TRIỀU">
+            <img src="./public/assets/aistudio/La__p_hoa_n_thie__n_XTC-03_ta_i_Z111._A_nh_HOA_NG_TRIE__U_3_9c396fa4.jpg"
+                 alt="Cụm thiết bị quang điện tử và vũ khí trên tháp pháo XTC-03. Ảnh: HOÀNG TRIỀU"
+                 loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+          </div>
+          <div class="photo-frame aspect-4-3 reveal-media"
+               data-lightbox
+               data-src="./public/assets/aistudio/La__p_hoa_n_thie__n_XTC-03_ta_i_Z111._A_nh_HOA_NG_TRIE__U_7_1f6a35b1.jpg"
+               data-caption="Chi tiết tháp pháo XTC-03 mang dấu ấn tự chủ công nghệ của Nhà máy Z111. Ảnh: HOÀNG TRIỀU">
+            <img src="./public/assets/aistudio/La__p_hoa_n_thie__n_XTC-03_ta_i_Z111._A_nh_HOA_NG_TRIE__U_7_1f6a35b1.jpg"
+                 alt="Chi tiết tháp pháo XTC-03 mang dấu ấn tự chủ công nghệ của Nhà máy Z111. Ảnh: HOÀNG TRIỀU"
+                 loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+          </div>
+        </div>
+        <p class="photo-caption">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          <span>Quá trình lắp hoàn thiện thân xe và tháp pháo XTC-03 tại Nhà máy Z111. Ảnh: HOÀNG TRIỀU</span>
+        </p>
+      </div>
+
+      <!-- Đoạn 11 & 12 -->
+      <div class="container-prose article-prose">
+        <p>
+          “XTC-03 là mẫu xe tự chủ thiết kế mới hoàn toàn, không có nguyên mẫu, trong đó Nhà máy Z111 đảm nhiệm những phần quan trọng nhất: Xe cơ sở, hệ thống treo và hệ thống vũ khí. Động cơ là bộ phận duy nhất phải nhập khẩu từ nước ngoài, cũng là hệ động cơ mới hiện đại chưa từng có trong nước”, Trung tá Nguyễn Hoàng Phú, Phó Trưởng phòng Kỹ thuật công nghệ, Nhà máy Z111, hồ hởi giới thiệu. Với một nền tảng phương tiện mới, các nhà nghiên cứu phải chịu trách nhiệm về tổng thể sản phẩm, từ ý tưởng thiết kế ban đầu đến khả năng vận hành của cỗ máy hoàn chỉnh. Những khó khăn kỹ thuật liên tiếp xuất hiện.
+        </p>
+        <p>
+          Những bài toán kỹ thuật hóc búa liên tiếp xuất hiện. Mục tiêu nhanh chóng đưa sản phẩm vào trang bị nên tiến độ lắp ráp đẩy lên áp lực đỉnh điểm. Đến khi thử nghiệm, chưa làm chủ được tính năng của động cơ mới, lần thử nghiệm đầu tiên, tốc độ tối đa của xe XTC-03 chưa đạt được tính năng kỹ thuật theo yêu cầu. Nhóm kỹ thuật tập trung hiệu chỉnh để giải phóng tối đa công suất động cơ, cuối cùng cũng đạt yêu cầu đề ra, tốc độ tối đa của xe XTC-03 đạt hơn 90km/h. Dĩ nhiên, đó không phải trắc trở duy nhất. Nhiều cụm chi tiết thiết kế mới hoàn toàn nên không thể “một phát ăn ngay”. Trung tá Nguyễn Hoàng Phú dẫn chứng, ngay từ phần xe cơ sở, nhóm phải nghiên cứu, điều chỉnh thiết kế, gia công thử nghiệm nhiều lần để đạt chuẩn tính năng, rồi hiệu chỉnh để kết cấu toàn bộ xe vừa mang khả năng bảo vệ, khả năng cơ động và tính thẩm mỹ quân sự. Nhiều chi tiết, cụm chi tiết khác yêu cầu hệ số an toàn cao cũng phải hiệu chỉnh thiết kế, gia công nhiều lần mới đạt yêu cầu như: Hệ truyền lực, hệ thống phanh, hệ thống lái...
+        </p>
+      </div>
+
+      <!-- Diptych 2 ảnh: Thử nghiệm tính năng lội nước XTC-03 -->
+      <div class="container-wide media-block">
+        <div class="grid-2">
+          <div class="photo-frame aspect-16-10 reveal-media"
+               data-lightbox
+               data-src="./public/assets/aistudio/Thu___nghie__m_ti_nh_na_ng_lo__i_nu_o__c_cu_a_XTC-03_ta_i_nha__ma_y_Z111._A_nh_HOA_NG_TRIE__U_1_fd78c28f.jpg"
+               data-caption="Thử nghiệm tính năng lội nước của XTC-03 tại Nhà máy Z111. Ảnh: HOÀNG TRIỀU">
+            <img src="./public/assets/aistudio/Thu___nghie__m_ti_nh_na_ng_lo__i_nu_o__c_cu_a_XTC-03_ta_i_nha__ma_y_Z111._A_nh_HOA_NG_TRIE__U_1_fd78c28f.jpg"
+                 alt="Thử nghiệm tính năng lội nước của XTC-03 tại Nhà máy Z111. Ảnh: HOÀNG TRIỀU"
+                 loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+          </div>
+          <div class="photo-frame aspect-16-10 reveal-media"
+               data-lightbox
+               data-src="./public/assets/aistudio/Thu___nghie__m_ti_nh_na_ng_lo__i_nu_o__c_cu_a_XTC-03_ta_i_nha__ma_y_Z111._A_nh_HOA_NG_TRIE__U_5_282c26e5.jpg"
+               data-caption="Thử nghiệm tính năng lội nước của XTC-03 tại Nhà máy Z111. Ảnh: HOÀNG TRIỀU">
+            <img src="./public/assets/aistudio/Thu___nghie__m_ti_nh_na_ng_lo__i_nu_o__c_cu_a_XTC-03_ta_i_nha__ma_y_Z111._A_nh_HOA_NG_TRIE__U_5_282c26e5.jpg"
+                 alt="Thử nghiệm tính năng lội nước của XTC-03 tại Nhà máy Z111. Ảnh: HOÀNG TRIỀU"
+                 loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+          </div>
+        </div>
+        <p class="photo-caption">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          <span>Thử nghiệm tính năng lội nước của XTC-03 tại Nhà máy Z111. Ảnh: HOÀNG TRIỀU</span>
+        </p>
+      </div>
+
+      <!-- Đoạn 13 & 14 -->
+      <div class="container-prose article-prose">
+        <p>
+          Chỉ vào tấm chắn sóng trước mũi xe, Trung tá Nguyễn Hoàng Phú chia sẻ về những lần phải chỉnh sửa một chi tiết tưởng chừng rất đơn giản. Ban đầu, tấm chắn sóng bố trí quá cao nên che khuất tầm nhìn lái xe. Khi hạ thấp xuống thì nước lại tràn qua, xử lý khe hở không khéo thì nước lọt qua, tràn lên mặt kính lái. Để đáp ứng yêu cầu thực tế, bảo đảm tầm nhìn và an toàn cho kíp lái khi xe hoạt động dưới nước, nhóm nghiên cứu đã phải mất tới 4 lần hoàn thiện. Một chi tiết nhỏ đã như thế, huống hồ cả một tổ hợp phương tiện. “Với hệ thống hàng ngàn chi tiết trên xe thiết giáp, mức độ phức tạp nhân lên gấp bội nên tất cả phải tập trung tối đa trí lực, nhân lực, chạy đua với thời gian theo đúng nghĩa đen, đảm bảo sản phẩm phải an toàn nhất, chất lượng nhất và được đưa vào trang bị, phục vụ huấn luyện và sẵn sàng chiến đấu nhanh nhất”, anh nói.
+        </p>
+        <p>
+          Kể từ khi nhận nhiệm vụ, lực lượng chủ chốt của nhà máy đã dồn sức cho dự án với cường độ làm việc không kể ngày đêm. Khát vọng làm chủ công nghệ, giảm phụ thuộc vào nước ngoài là động lực để các kỹ sư, người lính thợ kiên trì vượt qua những trở ngại. Những đêm trắng ở phân xưởng. Những ngày nghỉ lễ không được ở bên gia đình. Sức trẻ và nhiệt huyết của các kỹ sư kết hợp với kinh nghiệm dày dặn của những người đàn anh, từng bước đưa “cú đấm thép” XTC-03 thành hình. Trung tá Nguyễn Hoàng Phú trầm ngâm nhớ lại lần thử nghiệm khả năng bơi của XTC-03. Đây là một trong những nội dung thử nghiệm khó, tiềm ẩn nhiều rủi ro. Dù tự tin vào sự chỉn chu, chính xác trong quá trình chế tạo, tổng lắp, những người tham gia dự án vẫn không khỏi hồi hộp. Chỉ đến khi tin XTC-03 vượt qua bài kiểm tra khả năng bơi ngay trong lần thử nghiệm đầu tiên truyền về, mọi người mới thở phào. Niềm vui nối tiếp khi XTC-03 lần lượt hoàn thành các nội dung kiểm tra chạy không tải, vận hành hệ thống thủy lực, khí nén, khả năng bơi và cơ động vượt vật cản phức tạp, trước khi bước vào giai đoạn thử nghiệm hỏa lực.
+        </p>
+      </div>
+
+      <!-- Full-bleed Photo: Lắp pháo hoàn thiện XTC-03 -->
+      <figure class="photo-figure container-wide" style="margin-top: 44px;">
+        <div class="photo-frame aspect-16-9 reveal-media"
+             data-lightbox
+             data-src="./public/assets/aistudio/La__p_pha_o_hoa_n_thie__n_XTC-03_ta_i_Z111._A_nh_HOA_NG_TRIE__U_11_33daebc6.jpg"
+             data-caption="Lắp pháo hoàn thiện XTC-03 tại Nhà máy Z111. Ảnh: HOÀNG TRIỀU">
+          <img src="./public/assets/aistudio/La__p_pha_o_hoa_n_thie__n_XTC-03_ta_i_Z111._A_nh_HOA_NG_TRIE__U_11_33daebc6.jpg"
+               alt="Lắp pháo hoàn thiện XTC-03 tại Nhà máy Z111. Ảnh: HOÀNG TRIỀU"
+               loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+        </div>
+        <figcaption class="photo-caption">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          <span>Lắp pháo hoàn thiện XTC-03 tại Nhà máy Z111. Ảnh: HOÀNG TRIỀU</span>
+        </figcaption>
+      </figure>
+
+      <!-- Dải nhấn con số XTC-03 -->
+      <div class="container-editorial">
+        <div class="metrics-strip armor-grid">
+          <span class="plus-mark pm-tl" aria-hidden="true">+</span>
+          <span class="plus-mark pm-tr" aria-hidden="true">+</span>
+          <span class="plus-mark pm-bl" aria-hidden="true">+</span>
+          <span class="plus-mark pm-br" aria-hidden="true">+</span>
+          <div class="metrics-2col">
+            <div class="metric-tile">
+              <div class="metric-tile-val gold tabular-nums counter-up" data-target="5000" data-prefix="&gt; " data-separator=".">&gt; 5.000</div>
+              <div class="metric-tile-sub" style="color: var(--ivory-light);">chủng loại chi tiết tháp pháo XTC-03</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-tile-val gold tabular-nums counter-up" data-target="90" data-prefix="&gt; " data-suffix="km/h">&gt; 90km/h</div>
+              <div class="metric-tile-sub" style="color: var(--ivory-light);">tốc độ tối đa đạt được</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Đoạn 15 -->
+      <div class="container-prose article-prose">
+        <p>
+          Sức mạnh của XTC-03 đến từ hệ thống vũ khí và khả năng tự bảo vệ. Tháp pháo hoàn thiện với hơn 5.000 chủng loại chi tiết, trang bị pháo tự động 30mm, tích hợp 2 hệ thống quang điện tử, được điều khiển bằng hệ thống điều khiển hỏa lực, tự động bám bắt mục tiêu do Z111 tự chủ hoàn toàn. Đây là tính năng tiên tiến chưa từng có trên các dòng xe chiến đấu đang được trang bị trong biên chế Quân đội nhân dân Việt Nam. Sức mạnh phòng vệ của XTC-03 là khả năng chống xuyên thủng, hạn chế tác động của mảnh đạn và các tác nhân gây sát thương của phần vỏ xe, được nâng tầm nhờ hàng loạt công nghệ tiên tiến như hệ thống phát hiện, cảnh báo và xử lý chất độc hóa học; hệ thống cảm biến nhận diện tín hiệu laser và dàn phóng đạn khói. Nhờ vậy, XTC-03 có khả năng tự động phát hiện các yếu tố gây hại và tự động kích hoạt chế độ bảo vệ, bảo đảm ngụy trang và rút lui an toàn.
+        </p>
+      </div>
+
+      <!-- HỒ SƠ KHÍ TÀI 02: XTC-03 -->
+      <div class="container-editorial">
+        <article class="dossier-card armor-grid">
+          <span class="plus-mark pm-tl" aria-hidden="true">+</span>
+          <span class="plus-mark pm-tr" aria-hidden="true">+</span>
+          <span class="plus-mark pm-bl" aria-hidden="true">+</span>
+          <span class="plus-mark pm-br" aria-hidden="true">+</span>
+
+          <div class="dossier-body">
+            <div class="dossier-head">
+              <div>
+                <h3 class="dossier-title">Xe thiết giáp chở quân <span>XTC-03</span></h3>
+              </div>
+            </div>
+
+            <div class="kpi-grid-4">
+              <div class="kpi-cell">
+                <div class="kpi-label">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+                  <span>Tốc độ tối đa</span>
+                </div>
+                <div class="kpi-val tabular-nums">
+                  <span class="counter-up" data-target="90">90</span><span class="kpi-unit">km/giờ</span>
+                </div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-label">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  <span>Quân số</span>
+                </div>
+                <div class="kpi-val">
+                  3 <span class="kpi-small">kíp lái</span> + 8 <span class="kpi-small">bộ binh</span>
+                </div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-label">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
+                  <span>Pháo tự động</span>
+                </div>
+                <div class="kpi-val tabular-nums">30<span class="kpi-unit">mm</span></div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-label">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                  <span>Hệ truyền động</span>
+                </div>
+                <div class="kpi-val">8×8 <span class="kpi-small">lội nước</span></div>
+              </div>
+            </div>
+
+            <p class="dossier-prose box-justify">
+              Xe thiết giáp chở quân chiến đấu 8x8 XTC-03 được trang bị pháo 30mm, súng đại liên 7,62mm SĐL-T, dàn phóng đạn khói; kính ngắm pháo thủ; hệ thống điều khiển quang điện tử. Xe gồm kíp lái 3 người ngồi phía trước, khoang sau chở 8 chiến sĩ bộ binh, lên xuống bằng cửa phía sau. XTC-03 được tích hợp các hệ thống hiện đại như: Hệ thống phát hiện và cảnh báo chiếu xạ laser đồng bộ với dàn phóng đạn khói; hệ thống phòng, chống các tác nhân hóa học, hạt nhân; hệ thống chữa cháy tự động khóa động lực; hệ thống tự động kích hoạt chế độ bảo vệ cho kíp xe. Tốc độ tối đa đạt 90km/giờ.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Đoạn 16 -->
+      <div class="container-prose article-prose">
+        <p>
+          Ngày 16-11 vừa qua, XTC-03 hoàn thành bắn thử nghiệm, nghiệm thu hệ thống vũ khí tại thực địa. Theo kết quả đánh giá, sản phẩm đáp ứng các yêu cầu chiến - kỹ thuật đề ra; quá trình thử nghiệm bảo đảm an toàn. Nhắc lại những tháng ngày thực hiện dự án, Trung tá Nguyễn Hoàng Phú trầm ngâm kể, anh em kỹ sư đã trải qua nhiều đêm trăn trở, dồn hết tâm sức cho công việc. Đến khi hoàn thành nhiệm vụ, người trưởng phòng của anh cũng đã bạc đầu.
+        </p>
+      </div>
+
+      <!-- Box trích dẫn đặc biệt: Trung tá Nguyễn Hoàng Phú -->
+      <div class="container-wide">
+        <div class="quote-card is-reversed armor-grid">
+          <span class="plus-mark pm-tl" aria-hidden="true">+</span>
+          <span class="plus-mark pm-tr" aria-hidden="true">+</span>
+          <span class="plus-mark pm-bl" aria-hidden="true">+</span>
+          <span class="plus-mark pm-br" aria-hidden="true">+</span>
+          <div class="quote-grid">
+            <figure class="quote-figure">
+              <div class="photo-frame quote-photo reveal-media"
+                   data-lightbox
+                   data-src="./public/assets/aistudio/Trung_ta__Nguye__n_Hoa_ng_Phu___Pho__Tru_o__ng_pho_ng_Ky__thua__t_co_ng_nghe____Nha__ma_y_Z111._A_nh_HOA_NG_TRIE__U_3_d0a5f6d3.jpg"
+                   data-caption="Trung tá Nguyễn Hoàng Phú, Phó Trưởng phòng Kỹ thuật công nghệ, Nhà máy Z111. Ảnh: HOÀNG TRIỀU">
+                <img src="./public/assets/aistudio/Trung_ta__Nguye__n_Hoa_ng_Phu___Pho__Tru_o__ng_pho_ng_Ky__thua__t_co_ng_nghe____Nha__ma_y_Z111._A_nh_HOA_NG_TRIE__U_3_d0a5f6d3.jpg"
+                     alt="Trung tá Nguyễn Hoàng Phú, Phó Trưởng phòng Kỹ thuật công nghệ, Nhà máy Z111. Ảnh: HOÀNG TRIỀU"
+                     loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+              </div>
+            </figure>
+            <div class="quote-panel">
+              <svg class="quote-mark" width="42" height="42" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+              </svg>
+              <blockquote class="quote-text box-justify">
+                “Xe XTC-03 không chỉ là kết quả của một nhiệm vụ nghiên cứu, chế tạo sản phẩm mới mà còn thể hiện tâm huyết, tinh thần trách nhiệm, ý chí tự lực, tự cường và khát vọng làm chủ khoa học công nghệ của lãnh đạo, chỉ huy và tập thể cán bộ, công nhân viên Nhà máy Z111. Quan trọng hơn, nhiệm vụ này được triển khai trong điều kiện Nhà máy vẫn phải bảo đảm đồng thời các nhiệm vụ sản xuất quốc phòng thường xuyên, đây là minh chứng cho tinh thần dám nghĩ, dám làm, dám nhận nhiệm vụ khó và quyết tâm vượt qua giới hạn năng lực truyền thống của nhà máy Z111, vốn là Nhà máy có thế mạnh trong lĩnh vực sản xuất vũ khí bộ binh”
+              </blockquote>
+              <div class="quote-signature">
+                <div>
+                  <div class="quote-author-name">Trung tá Nguyễn Hoàng Phú</div>
+                  <p class="quote-author-role">Phó Trưởng phòng Kỹ thuật công nghệ, Nhà máy Z111</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Đoạn 17 -->
+      <div class="container-prose article-prose">
+        <p>
+          Những đêm trắng, những lần phải làm lại, mái đầu bạc đi sau một dự án là những điều ít được nhìn thấy khi một phương tiện chiến đấu hiện đại xuất hiện trước công chúng. Năng lực công nghệ của ngành quân giới không được bồi đắp theo một đường thẳng. Tri thức thiết kế, năng lực cơ khí chính xác, kinh nghiệm chế tạo, tích hợp hệ thống và thử nghiệm luôn bổ trợ cho nhau. Thực tiễn khai thác sản phẩm lại đặt ra những yêu cầu mới, thúc đẩy nghiên cứu, cải tiến. Với XCB-01 và XTC-03, thành quả hôm nay là những phương tiện chiến đấu do chính người lính Việt Nam nghiên cứu, chế tạo. Qua mỗi dự án, tri thức, kinh nghiệm và năng lực sáng tạo của đội ngũ cán bộ, kỹ sư, công nhân ngày càng được nâng cao. Họ sẵn sàng nhận và hoàn thành xuất sắc mọi nhiệm vụ mà Tổ quốc và nhân dân giao phó.
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- KHU VỰC HỒ SƠ KHÍ TÀI MỚI: PTH-01 & XE TĂNG HẠNG NHẸ T-1            -->
+    <!-- =================================================================== -->
+    <section id="pth01-t1" class="dark-showcase armor-grid">
+      <div class="container-wide" style="position: relative; z-index: 1;">
+        <!-- HỒ SƠ KHÍ TÀI 03: PHÁO TỰ HÀNH PTH-01 -->
+        <article class="dossier-card on-dark-section" style="margin-top: 0;">
+          <span class="plus-mark pm-tl" aria-hidden="true">+</span>
+          <span class="plus-mark pm-tr" aria-hidden="true">+</span>
+          <span class="plus-mark pm-bl" aria-hidden="true">+</span>
+          <span class="plus-mark pm-br" aria-hidden="true">+</span>
+
+          <div class="dossier-body">
+            <div class="dossier-head">
+              <div>
+                <h3 class="dossier-title">Pháo tự hành <span>PTH-01</span></h3>
+              </div>
+            </div>
+
+            <div class="kpi-grid-4">
+              <div class="kpi-cell">
+                <div class="kpi-label">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
+                  <span>Cỡ nòng pháo</span>
+                </div>
+                <div class="kpi-val tabular-nums">122<span class="kpi-unit">mm</span></div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-label">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="5" r="3"/><path d="M6.5 8a2 2 0 0 0-1.9 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.9-2.5L19.4 9.46A2 2 0 0 0 17.5 8Z"/></svg>
+                  <span>Khối lượng</span>
+                </div>
+                <div class="kpi-val tabular-nums">
+                  <span class="counter-up" data-target="15.7" data-decimals="1">15,7</span><span class="kpi-unit">tấn</span>
+                </div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-label">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  <span>Động cơ Diesel</span>
+                </div>
+                <div class="kpi-val tabular-nums">
+                  <span class="counter-up" data-target="330">330</span><span class="kpi-unit">mã lực</span>
+                </div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-label">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+                  <span>Vận tốc tối đa</span>
+                </div>
+                <div class="kpi-val tabular-nums">
+                  <span class="counter-up" data-target="60">60</span><span class="kpi-unit">km/giờ</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="dossier-prose box-justify" style="border-top: none; padding-top: 0;">
+              Nhà máy Z189 tiếp tục mở rộng năng lực nghiên cứu, chế tạo khí tài quân sự với sản phẩm pháo tự hành PTH-01, lần đầu được giới thiệu tại Triển lãm Quốc phòng quốc tế Việt Nam 2026. Pháo tự hành PTH-01 là bước tiến mới về hỏa lực pháo binh cơ động linh hoạt, được kết hợp pháo cỡ nòng 122mm với khung gầm bánh xích, có khối lượng chiến đấu 15,7 tấn. Pháo sử dụng động cơ diesel công suất 330 mã lực, đạt vận tốc tối đa 60km/giờ, có khả năng bơi nước và cơ động trên nhiều dạng địa hình phức tạp; có hệ thống phòng chống tác nhân hóa học.
+            </p>
+
+            <div>
+              <div class="grid-2">
+                <div class="photo-frame aspect-16-10 reveal-media"
+                     data-lightbox
+                     data-src="./public/assets/aistudio/Ca_n_bo____co_ng_nha_n_vie_n_Nha__ma_y_Z189_kha__n_tru_o_ng_hoa_n_thie__n_kha_u_to__ng_la__p_pha_o_tu___ha_nh_PTH-01._A_nh_Hoa_ng_Trie__u_4_05d4d32a.jpg"
+                     data-caption="Cán bộ, công nhân viên Nhà máy Z189 khẩn trương hoàn thiện khâu tổng lắp pháo tự hành PTH-01. Ảnh: HOÀNG TRIỀU">
+                  <img src="./public/assets/aistudio/Ca_n_bo____co_ng_nha_n_vie_n_Nha__ma_y_Z189_kha__n_tru_o_ng_hoa_n_thie__n_kha_u_to__ng_la__p_pha_o_tu___ha_nh_PTH-01._A_nh_Hoa_ng_Trie__u_4_05d4d32a.jpg"
+                       alt="Tổng lắp pháo tự hành PTH-01 tại Nhà máy Z189. Ảnh: HOÀNG TRIỀU"
+                       loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+                </div>
+                <div class="photo-frame aspect-16-10 reveal-media"
+                     data-lightbox
+                     data-src="./public/assets/aistudio/Pha_o_tu___ha_nh_PTH-_01_do_Nha__ma_y_Z189_chu__tri__sa_n_xua__t._A_NH_HOA_NG_TRIE__U_2_554e0fc9.jpg"
+                     data-caption="Pháo tự hành PTH-01 do Nhà máy Z189 chủ trì sản xuất. Ảnh: HOÀNG TRIỀU">
+                  <img src="./public/assets/aistudio/Pha_o_tu___ha_nh_PTH-_01_do_Nha__ma_y_Z189_chu__tri__sa_n_xua__t._A_NH_HOA_NG_TRIE__U_2_554e0fc9.jpg"
+                       alt="Pháo tự hành PTH-01 do Nhà máy Z189 chủ trì sản xuất. Ảnh: HOÀNG TRIỀU"
+                       loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+                </div>
+              </div>
+              <p class="photo-caption on-dark">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                <span>Cán bộ, công nhân viên Nhà máy Z189 khẩn trương hoàn thiện khâu tổng lắp pháo tự hành PTH-01. Ảnh: HOÀNG TRIỀU</span>
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- HỒ SƠ KHÍ TÀI 04: XE TĂNG HẠNG NHẸ T-1 -->
+        <article class="dossier-card on-dark-section">
+          <span class="plus-mark pm-tl" aria-hidden="true">+</span>
+          <span class="plus-mark pm-tr" aria-hidden="true">+</span>
+          <span class="plus-mark pm-bl" aria-hidden="true">+</span>
+          <span class="plus-mark pm-br" aria-hidden="true">+</span>
+
+          <div class="dossier-body">
+            <div class="dossier-head">
+              <div>
+                <h3 class="dossier-title">Xe tăng hạng nhẹ <span>T-1</span></h3>
+              </div>
+            </div>
+
+            <div class="kpi-grid-4">
+              <div class="kpi-cell">
+                <div class="kpi-label">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+                  <span>Đường nhựa</span>
+                </div>
+                <div class="kpi-val tabular-nums">
+                  <span class="counter-up" data-target="70">70</span><span class="kpi-unit">km/giờ</span>
+                </div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-label">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
+                  <span>Tốc độ bơi</span>
+                </div>
+                <div class="kpi-val tabular-nums">
+                  <span class="counter-up" data-target="11.5" data-decimals="1">11,5</span><span class="kpi-unit">km/giờ</span>
+                </div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-label">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
+                  <span>Pháo chính</span>
+                </div>
+                <div class="kpi-val tabular-nums">76,2<span class="kpi-unit">mm</span></div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-label">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg>
+                  <span>Phối hợp</span>
+                </div>
+                <div class="kpi-val tabular-nums">
+                  <span class="counter-up" data-target="12">12</span><span class="kpi-unit">đơn vị</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsys-grid">
+              <div class="subsys-box">
+                <h4 class="subsys-title">Nghiên cứu, chế tạo xe tăng Việt Nam</h4>
+                <p class="box-justify" style="margin: 0; font-size: 0.94rem; line-height: 1.8; color: rgba(244,245,238,0.9);">
+                  Xe tăng hạng nhẹ T-1 do Nhà máy Z125 (Tổng cục Công nghiệp Quốc phòng, Bộ Quốc phòng) chủ trì nghiên cứu, thiết kế, chế tạo với sự phối hợp của 12 đơn vị trong toàn quân. Đây là nhiệm vụ khoa học - công nghệ có độ phức tạp cao, đòi hỏi sự hội tụ tri thức của nhiều chuyên ngành kỹ thuật quân sự. Nhà máy Z125 đã cơ bản hoàn thành tổng lắp mẫu xe nguyên lý, các hệ thống cốt lõi đã được chế tạo thành công. Sự ra đời của T-1 cho thấy năng lực tự chủ nghiên cứu, thiết kế và phát triển các nền tảng phương tiện chiến đấu hiện đại của ngành công nghiệp quốc phòng Việt Nam. Mẫu xe T-1 được giới thiệu tại Triển lãm Quốc phòng quốc tế Việt Nam 2026.
+                </p>
+              </div>
+              <div class="subsys-box">
+                <h4 class="subsys-title">Cấu hình Hỏa lực &amp; Điều khiển bắn</h4>
+                <p class="box-justify" style="margin: 0; font-size: 0.94rem; line-height: 1.8; color: rgba(244,245,238,0.9);">
+                  Xe tăng hạng nhẹ T-1 có tốc độ tối đa trên đường nhựa đạt 70km/giờ và tốc độ bơi tối đa đạt 11,5km/giờ. Xe tăng hạng nhẹ T-1 sử dụng pháo chính 76,2mm, trang bị thêm súng phòng không 12,7mm có điều khiển, hệ thống lựa chọn nạp đạn tự động, hệ thống ổn định và điều khiển tháp pháo, có khả năng bắt bám mục tiêu và tính toán đường đạn. Qua đó, nâng cao hiệu quả hỏa lực và khả năng ứng phó với các mục tiêu hiện đại, trong đó có phương tiện bay không người lái (UAV).
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE PHOTO GALLERY LIGHTBOX MODAL                              -->
+  <!-- ===================================================================== -->
+  <div id="lightbox" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <div class="lightbox-shell">
+      <div class="lightbox-topbar">
+        <span id="lightbox-counter" class="lightbox-counter tabular-nums">01 / 29</span>
+        <div class="lightbox-controls">
+          <button type="button" id="lightbox-zoom" class="lb-btn" aria-label="Phóng to hoặc thu nhỏ ảnh">Phóng to 1.5×</button>
+          <button type="button" id="lightbox-close" class="lb-btn" aria-label="Đóng trình xem ảnh">Đóng (Esc)</button>
+        </div>
+      </div>
+
+      <div class="lightbox-stage">
+        <button type="button" id="lightbox-prev" class="lb-nav lb-prev" aria-label="Ảnh trước">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <img id="lightbox-img" src="" alt="" referrerpolicy="no-referrer" />
+        <button type="button" id="lightbox-next" class="lb-nav lb-next" aria-label="Ảnh tiếp theo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ZERO-DEPENDENCY VANILLA JS (HIGH-PERFORMANCE INTERACTIONS)            -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* 1. Safe Smooth Reveal for Below-the-Fold Media Frames */
+      var revealNodes = Array.prototype.slice.call(document.querySelectorAll('.reveal-media'));
+
+      function revealElement(el) {
+        el.classList.remove('is-pending');
+        el.classList.add('is-visible');
+      }
+
+      if (!prefersReduced && 'IntersectionObserver' in window) {
+        var viewportH = window.innerHeight || document.documentElement.clientHeight || 800;
+        var pendingNodes = [];
+
+        revealNodes.forEach(function (el) {
+          var rect = el.getBoundingClientRect();
+          if (rect.top > viewportH + 40) {
+            el.classList.add('is-pending');
+            pendingNodes.push(el);
+          } else {
+            el.classList.add('is-visible');
+          }
+        });
+
+        var mediaObserver = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              revealElement(entry.target);
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: '140px 0px 140px 0px', threshold: 0 });
+
+        pendingNodes.forEach(function (el) { mediaObserver.observe(el); });
+
+        /* Passive scroll fallback ensures no frame ever stays hidden */
+        var revealTicking = false;
+        function checkPendingReveals() {
+          revealTicking = false;
+          var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+          pendingNodes = pendingNodes.filter(function (el) {
+            if (!el.classList.contains('is-pending')) return false;
+            var r = el.getBoundingClientRect();
+            if (r.top <= vh + 140) {
+              revealElement(el);
+              mediaObserver.unobserve(el);
+              return false;
+            }
+            return true;
+          });
+        }
+        window.addEventListener('scroll', function () {
+          if (!revealTicking && pendingNodes.length) {
+            revealTicking = true;
+            requestAnimationFrame(checkPendingReveals);
+          }
+        }, { passive: true });
+      } else {
+        revealNodes.forEach(revealElement);
+      }
+
+      /* 2. Tabular Number Count-Up Animation */
+      var counterNodes = document.querySelectorAll('.counter-up');
+      function formatCounterValue(val, decimals, separator) {
+        if (decimals > 0) {
+          return val.toFixed(decimals).replace('.', ',');
+        }
+        var rounded = Math.round(val).toString();
+        return separator ? rounded.replace(/\B(?=(\d{3})+(?!\d))/g, separator) : rounded;
+      }
+
+      function animateCounter(el) {
+        if (el.dataset.animated === '1') return;
+        el.dataset.animated = '1';
+        var target = parseFloat(el.dataset.target || '0');
+        var decimals = parseInt(el.dataset.decimals || '0', 10);
+        var prefix = el.dataset.prefix || '';
+        var suffix = el.dataset.suffix || '';
+        var separator = el.dataset.separator || '';
+
+        if (prefersReduced) {
+          el.textContent = prefix + formatCounterValue(target, decimals, separator) + suffix;
+          return;
+        }
+
+        var duration = 900;
+        var startTime = performance.now();
+
+        function step(now) {
+          var elapsed = now - startTime;
+          var t = Math.min(1, elapsed / duration);
+          var eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = prefix + formatCounterValue(target * eased, decimals, separator) + suffix;
+          if (t < 1) {
+            requestAnimationFrame(step);
+          } else {
+            el.textContent = prefix + formatCounterValue(target, decimals, separator) + suffix;
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      if ('IntersectionObserver' in window) {
+        var counterObserver = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              animateCounter(entry.target);
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: '80px 0px 80px 0px', threshold: 0 });
+
+        counterNodes.forEach(function (el) { counterObserver.observe(el); });
+      }
+
+      /* 3. Full Photo Gallery Lightbox (Keyboard, Next/Prev, Zoom, Touch Swipe) */
+      var photoFrames = Array.prototype.slice.call(document.querySelectorAll('[data-lightbox]'));
+      var lightbox = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightbox-img');
+      var lbCaption = document.getElementById('lightbox-caption');
+      var lbCounter = document.getElementById('lightbox-counter');
+      var lbZoom = document.getElementById('lightbox-zoom');
+      var lbClose = document.getElementById('lightbox-close');
+      var lbPrev = document.getElementById('lightbox-prev');
+      var lbNext = document.getElementById('lightbox-next');
+      var currentIdx = 0;
+      var touchStartX = 0;
+
+      function pad2(n) { return n < 10 ? '0' + n : String(n); }
+
+      function renderLightbox(index) {
+        if (!photoFrames.length || !lbImg) return;
+        currentIdx = (index + photoFrames.length) % photoFrames.length;
+        var frame = photoFrames[currentIdx];
+        var imgEl = frame.querySelector('img');
+        var src = (imgEl && imgEl.getAttribute('src')) || frame.getAttribute('data-src') || '';
+        var caption = frame.getAttribute('data-caption') || '';
+        lbImg.classList.remove('is-zoomed');
+        lbZoom.textContent = 'Phóng to 1.5×';
+        lbImg.src = src;
+        lbImg.alt = caption;
+        lbCaption.textContent = caption;
+        lbCounter.textContent = pad2(currentIdx + 1) + ' / ' + pad2(photoFrames.length);
+      }
+
+      function openLightbox(index) {
+        if (!lightbox) return;
+        renderLightbox(index);
+        lightbox.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        if (lbClose) lbClose.focus();
+      }
+
+      function closeLightbox() {
+        if (!lightbox) return;
+        lightbox.classList.remove('is-open');
+        lbImg.src = '';
+        lbImg.classList.remove('is-zoomed');
+        document.body.style.overflow = '';
+      }
+
+      photoFrames.forEach(function (frame, idx) {
+        frame.setAttribute('tabindex', '0');
+        frame.setAttribute('role', 'button');
+        frame.setAttribute('aria-label', 'Phóng to ảnh: ' + (frame.getAttribute('data-caption') || ''));
+        frame.addEventListener('click', function () { openLightbox(idx); });
+        frame.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLightbox(idx);
+          }
+        });
+      });
+
+      if (lbPrev) lbPrev.addEventListener('click', function () { renderLightbox(currentIdx - 1); });
+      if (lbNext) lbNext.addEventListener('click', function () { renderLightbox(currentIdx + 1); });
+      if (lbClose) lbClose.addEventListener('click', closeLightbox);
+
+      function toggleZoom() {
+        var zoomed = lbImg.classList.toggle('is-zoomed');
+        lbZoom.textContent = zoomed ? 'Thu nhỏ 1×' : 'Phóng to 1.5×';
+      }
+      if (lbZoom) lbZoom.addEventListener('click', toggleZoom);
+      if (lbImg) lbImg.addEventListener('click', toggleZoom);
+
+      if (lightbox) {
+        lightbox.addEventListener('click', function (e) {
+          if (e.target === lightbox) closeLightbox();
+        });
+
+        lightbox.addEventListener('touchstart', function (e) {
+          if (e.changedTouches && e.changedTouches.length) {
+            touchStartX = e.changedTouches[0].clientX;
+          }
+        }, { passive: true });
+
+        lightbox.addEventListener('touchend', function (e) {
+          if (!e.changedTouches || !e.changedTouches.length) return;
+          var dx = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(dx) > 45) {
+            renderLightbox(dx > 0 ? currentIdx - 1 : currentIdx + 1);
+          }
+        }, { passive: true });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (lightbox && lightbox.classList.contains('is-open')) {
+          if (e.key === 'Escape') closeLightbox();
+          else if (e.key === 'ArrowLeft') renderLightbox(currentIdx - 1);
+          else if (e.key === 'ArrowRight') renderLightbox(currentIdx + 1);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
