@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BÀI 2: Những chiến xa nâng tầm trí tuệ Việt | Công nghiệp quốc phòng Việt Nam - Sức mạnh nội lực</title>
-  <meta name="description" content="Bài 2 trong loạt bài Công nghiệp quốc phòng Việt Nam - Sức mạnh nội lực: hành trình tự chủ nghiên cứu, thiết kế và chế tạo XCB-01, XTC-03, PTH-01 và xe tăng hạng nhẹ T-1." />
+  <meta name="description" content="Bài 2 trong loạt bài Công nghiệp quốc phòng Việt Nam - Sức mạnh nội lực: hành trình tự chủ nghiên cứu, thiết kế và chế tạo XCB-01, XTC-03, PTH-01, xe tăng hạng nhẹ T-1 và xe bọc thép DA 601 THOR." />
   <meta property="og:title" content="BÀI 2: Những chiến xa nâng tầm trí tuệ Việt | Công nghiệp quốc phòng Việt Nam - Sức mạnh nội lực" />
-  <meta property="og:description" content="Bài 2 trong loạt bài Công nghiệp quốc phòng Việt Nam - Sức mạnh nội lực: hành trình tự chủ nghiên cứu, thiết kế và chế tạo XCB-01, XTC-03, PTH-01 và xe tăng hạng nhẹ T-1." />
+  <meta property="og:description" content="Bài 2 trong loạt bài Công nghiệp quốc phòng Việt Nam - Sức mạnh nội lực: hành trình tự chủ nghiên cứu, thiết kế và chế tạo XCB-01, XTC-03, PTH-01, xe tăng hạng nhẹ T-1 và xe bọc thép DA 601 THOR." />
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary_large_image" />
 
@@ -1518,6 +1518,107 @@
       max-width: 780px;
     }
 
+    /* ===================================================================== */
+    /* DA 601 THOR SECTION & AUTO-SCROLLING PHOTO STRIP                      */
+    /* ===================================================================== */
+    .thor-section {
+      padding-top: 68px;
+      padding-bottom: 0;
+      background-color: var(--paper-tech);
+    }
+
+    .thor-strip-block {
+      width: 100%;
+      margin: 56px 0 0;
+    }
+
+    .thor-strip-viewport {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 0;
+      background: var(--military-deep);
+      border-top: 2px solid var(--brass-gold);
+      border-bottom: 2px solid var(--brass-gold);
+      padding: 20px 0;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+
+    .thor-strip-viewport.is-dragging {
+      cursor: grabbing;
+    }
+
+    .thor-strip-track {
+      display: flex;
+      align-items: stretch;
+      gap: 20px;
+      width: max-content;
+      will-change: transform;
+    }
+
+    .strip-card {
+      flex: 0 0 76vw;
+      flex-basis: clamp(310px, min(86vw, calc((84svh - 80px) * 1.5)), 1260px);
+      display: flex;
+      flex-direction: column;
+      background: var(--military-surface);
+      border: 1px solid var(--brass-soft);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .strip-card .photo-frame {
+      border-radius: 0;
+    }
+
+    .strip-caption {
+      min-height: 64px;
+      padding: 13px 18px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--ivory-light);
+      background: var(--military-surface);
+      border-top: 1px solid var(--hairline-light);
+    }
+
+    .strip-caption svg {
+      flex-shrink: 0;
+      margin-top: 3px;
+      color: var(--brass-gold);
+    }
+
+    .strip-caption.is-empty {
+      color: transparent;
+    }
+
+    @media (max-width: 640px) {
+      .thor-section {
+        padding-top: 52px;
+        padding-bottom: 0;
+      }
+      .thor-strip-block {
+        margin-top: 40px;
+      }
+      .thor-strip-viewport {
+        padding: 14px 0;
+      }
+      .thor-strip-track {
+        gap: 12px;
+      }
+      .strip-card {
+        flex-basis: 92vw;
+      }
+      .strip-caption {
+        min-height: 58px;
+        padding: 10px 14px;
+        font-size: 0.82rem;
+      }
+    }
+
     /* Reduced Motion Compliance */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -1526,6 +1627,12 @@
         transition: none !important;
         transform: none !important;
         opacity: 1 !important;
+      }
+      .thor-strip-viewport {
+        overflow-x: auto;
+      }
+      .thor-strip-track {
+        transform: none !important;
       }
     }
   </style>
@@ -2456,9 +2563,322 @@
                 </p>
               </div>
             </div>
+
+            <div>
+              <div class="stack-gap">
+                <div class="photo-frame aspect-16-9 reveal-media"
+                     data-lightbox
+                     data-src="./public/assets/aistudio/2aOboRIxL0q7iBN6pSe665w7kHX6r6L26LnbwKKu_006a2c33.jpg"
+                     data-caption="Xe tăng hạng nhẹ T-1 do Nhà máy Z125 chủ trì nghiên cứu, thiết kế, chế tạo. Ảnh: Nhà máy Z25">
+                  <img src="./public/assets/aistudio/2aOboRIxL0q7iBN6pSe665w7kHX6r6L26LnbwKKu_006a2c33.jpg"
+                       alt="Xe tăng hạng nhẹ T-1 do Nhà máy Z125 chủ trì nghiên cứu, thiết kế, chế tạo. Ảnh: Nhà máy Z25"
+                       style="object-position: center 62%;"
+                       loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+                </div>
+                <div class="grid-2" style="gap: 14px;">
+                  <div class="photo-frame aspect-3-2 reveal-media"
+                       data-lightbox
+                       data-src="./public/assets/aistudio/2aOboRIxL4DWXGgICfReIynQvssFXSj3GeigLxlw_fba52a07.jpg"
+                       data-caption="Xe tăng hạng nhẹ T-1 do Nhà máy Z125 chủ trì nghiên cứu, thiết kế, chế tạo. Ảnh: Nhà máy Z25">
+                    <img src="./public/assets/aistudio/2aOboRIxL4DWXGgICfReIynQvssFXSj3GeigLxlw_fba52a07.jpg"
+                         alt="Xe tăng hạng nhẹ T-1 do Nhà máy Z125 chủ trì nghiên cứu, thiết kế, chế tạo. Ảnh: Nhà máy Z25"
+                         style="object-position: center top;"
+                         loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+                  </div>
+                  <div class="photo-frame aspect-3-2 reveal-media"
+                       data-lightbox
+                       data-src="./public/assets/aistudio/2aOboRIxL0M6ld36lbzxKDy8edV4G2KRvYJZKLxo_7fe138fd.jpg"
+                       data-caption="Xe tăng hạng nhẹ T-1 do Nhà máy Z125 chủ trì nghiên cứu, thiết kế, chế tạo. Ảnh: Nhà máy Z25">
+                    <img src="./public/assets/aistudio/2aOboRIxL0M6ld36lbzxKDy8edV4G2KRvYJZKLxo_7fe138fd.jpg"
+                         alt="Xe tăng hạng nhẹ T-1 do Nhà máy Z125 chủ trì nghiên cứu, thiết kế, chế tạo. Ảnh: Nhà máy Z25"
+                         style="object-position: center 30%;"
+                         loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+                  </div>
+                </div>
+              </div>
+              <p class="photo-caption on-dark">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                <span>Xe tăng hạng nhẹ T-1 do Nhà máy Z125 chủ trì nghiên cứu, thiết kế, chế tạo. Ảnh: Nhà máy Z25</span>
+              </p>
+            </div>
           </div>
         </article>
 
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MỤC 3: Xe bọc thép DA 601 THOR - Sức bật từ nội lực tư nhân          -->
+    <!-- =================================================================== -->
+    <section id="da-601-thor" class="chapter-section thor-section">
+      <div class="container-editorial">
+        <div class="chapter-banner">
+          <span class="plus-mark pm-tl" aria-hidden="true">+</span>
+          <span class="plus-mark pm-tr" aria-hidden="true">+</span>
+          <span class="plus-mark pm-bl" aria-hidden="true">+</span>
+          <span class="plus-mark pm-br" aria-hidden="true">+</span>
+          <h2 class="chapter-heading">Xe bọc thép DA 601 THOR - Sức bật từ nội lực tư nhân</h2>
+          <div class="chapter-underline" aria-hidden="true">
+            <span class="u-side"></span>
+            <span class="u-mid"></span>
+            <span class="u-side"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nội dung bài viết DA 601 THOR -->
+      <div class="container-prose article-prose">
+        <p class="drop-cap">
+          Sở hữu ngoại hình hầm hố, mẫu xe bọc thép kháng mìn mang tên DA 601 THOR gây ấn tượng mạnh tại Triển lãm Quốc phòng quốc tế Việt Nam 2026. Đây là mẫu xe được sản xuất tại Việt Nam, với phần bọc thép và nội thất do đội ngũ kỹ sư, công nhân Công ty Cổ phần Công nghệ và Chế tạo Đông Á thực hiện.
+        </p>
+        <p>
+          Ông Lê Quang Hùng, Tổng Giám đốc Công ty Cổ phần Công nghệ và Chế tạo Đông Á, bộc bạch, DA 601 THOR là một ước mơ đã thành hiện thực. Xuất thân là dân kỹ thuật trong ngành cơ khí dầu khí, từ lâu, ông đã ấp ủ ý tưởng táo bạo về việc chế tạo xe bọc thép. Trên cương vị lãnh đạo doanh nghiệp, ông vẫn không quên ước mơ ấy. Suốt khoảng 10 năm qua, đội ngũ kỹ sư của công ty đã âm thầm nghiên cứu, kiên trì từng bước đưa ý tưởng vào thực tế.
+        </p>
+        <p>
+          Theo ông Lê Quang Hùng, chế tạo ô tô nói chung, xe bọc thép nói riêng, đòi hỏi khả năng làm chủ công nghệ, tích hợp nhiều lĩnh vực kỹ thuật, bảo đảm sự đồng bộ giữa các hệ thống để tạo ra sản phẩm hoàn chỉnh. Hành trình ấy trải qua nhiều công đoạn với những yêu cầu hết sức khắt khe về kỹ thuật, chất lượng và độ chính xác. Nửa năm qua là giai đoạn bứt tốc của đội ngũ kỹ sư, công nhân công ty để hoàn thiện mẫu xe bọc thép kháng mìn, kịp thời ra mắt tại Triển lãm Quốc phòng quốc tế Việt Nam 2026. “Đây là sản phẩm được thực hiện với nhiệt huyết và niềm tự hào của những kỹ sư, công nhân Việt Nam, góp sức tạo ra một sản phẩm lưỡng dụng, sẵn sàng phục vụ an ninh, quốc phòng khi đất nước cần”, ông Lê Quang Hùng chia sẻ.
+        </p>
+      </div>
+
+      <!-- BOX THÔNG SỐ KỸ THUẬT: DA 601 THOR -->
+      <div class="container-editorial">
+        <article class="dossier-card armor-grid" style="margin-bottom: 0;">
+          <span class="plus-mark pm-tl" aria-hidden="true">+</span>
+          <span class="plus-mark pm-tr" aria-hidden="true">+</span>
+          <span class="plus-mark pm-bl" aria-hidden="true">+</span>
+          <span class="plus-mark pm-br" aria-hidden="true">+</span>
+
+          <div class="dossier-body">
+            <div class="dossier-head">
+              <div>
+                <h3 class="dossier-title">Xe bọc thép kháng mìn <span>DA 601 THOR</span></h3>
+              </div>
+            </div>
+
+            <div class="kpi-grid-4">
+              <div class="kpi-cell">
+                <div class="kpi-label">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="5" r="3"/><path d="M6.5 8a2 2 0 0 0-1.9 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.9-2.5L19.4 9.46A2 2 0 0 0 17.5 8Z"/></svg>
+                  <span>Khối lượng toàn tải</span>
+                </div>
+                <div class="kpi-val tabular-nums">
+                  <span class="counter-up" data-target="22.5" data-decimals="1">22,5</span><span class="kpi-unit">tấn</span>
+                </div>
+                <div class="kpi-small">Không tải &gt; 16 tấn</div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-label">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+                  <span>Tốc độ tối đa</span>
+                </div>
+                <div class="kpi-val tabular-nums">
+                  <span class="counter-up" data-target="90">90</span><span class="kpi-unit">km/giờ</span>
+                </div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-label">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2 6.3-6.4 2.1 2-6.3z"/></svg>
+                  <span>Tầm hoạt động</span>
+                </div>
+                <div class="kpi-val tabular-nums">
+                  <span class="counter-up" data-target="1000" data-separator=".">1.000</span><span class="kpi-unit">km</span>
+                </div>
+                <div class="kpi-small">Bình nhiên liệu 340 lít</div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-label">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  <span>Sức chứa tối đa</span>
+                </div>
+                <div class="kpi-val tabular-nums">
+                  <span class="counter-up" data-target="14">14</span><span class="kpi-unit">người</span>
+                </div>
+                <div class="kpi-small">Thiết kế 5 cửa</div>
+              </div>
+            </div>
+
+            <p class="dossier-prose box-justify">
+              Xe bọc thép DA 601 THOR sử dụng thép cường độ cao kháng mìn, chống phục kích; thân xe đạt mức bảo vệ STANAG 2+ và toàn bộ kính trên xe đạt mức bảo vệ STANAG 3. Xe có chiều dài hơn 7,9m, rộng 2,55m, cao 3m; khối lượng không tải hơn 16 tấn và toàn tải 22,5 tấn. Phương tiện đạt vận tốc tối đa 90km/giờ, tầm hoạt động 1.000km với bình nhiên liệu 340 lít, thiết kế 5 cửa với khoang xe sức chứa tối đa 14 người. Hệ thống 4 camera quan sát toàn cảnh 360 độ giúp người lái theo dõi toàn bộ không gian xung quanh xe.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Dải ảnh tự chuyển động DA 601 THOR (Full màn hình cuối bài) -->
+      <div class="thor-strip-block">
+        <div id="thor-strip-viewport" class="thor-strip-viewport" aria-label="Dải ảnh tự chuyển động xe bọc thép DA 601 THOR">
+          <div id="thor-strip-track" class="thor-strip-track">
+            <figure class="strip-card">
+              <div class="photo-frame aspect-3-2"
+                   data-lightbox
+                   data-src="./public/assets/aistudio/_ng_L__Quang_H_ng_chia_s__v__s_n_ph_m_xe_DA_601_THOR_t_i_Tri_n_l_m_Qu_c_ph_ng_qu_c_t__Vi_t_Nam_2c1c00f4.jpg"
+                   data-caption="Ông Lê Quang Hùng chia sẻ về sản phẩm xe DA 601 THOR tại Triển lãm Quốc phòng quốc tế Việt Nam.">
+                <img src="./public/assets/aistudio/_ng_L__Quang_H_ng_chia_s__v__s_n_ph_m_xe_DA_601_THOR_t_i_Tri_n_l_m_Qu_c_ph_ng_qu_c_t__Vi_t_Nam_2c1c00f4.jpg"
+                     alt="Ông Lê Quang Hùng chia sẻ về sản phẩm xe DA 601 THOR tại Triển lãm Quốc phòng quốc tế Việt Nam."
+                     style="object-position: center 22%;"
+                     loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+              </div>
+              <figcaption class="strip-caption">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                <span>Ông Lê Quang Hùng chia sẻ về sản phẩm xe DA 601 THOR tại Triển lãm Quốc phòng quốc tế Việt Nam.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="strip-card">
+              <div class="photo-frame aspect-3-2"
+                   data-lightbox
+                   data-src="./public/assets/aistudio/cb4a85bb710ef150a81f1_15df9b0e.jpg"
+                   data-caption="">
+                <img src="./public/assets/aistudio/cb4a85bb710ef150a81f1_15df9b0e.jpg"
+                     alt="Xe bọc thép DA 601 THOR tại triển lãm"
+                     style="object-position: center 55%;"
+                     loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+              </div>
+              <figcaption class="strip-caption is-empty"></figcaption>
+            </figure>
+
+            <figure class="strip-card">
+              <div class="photo-frame aspect-3-2"
+                   data-lightbox
+                   data-src="./public/assets/aistudio/7e22f6c8027d8223db6c7_fea7173e.jpg"
+                   data-caption="">
+                <img src="./public/assets/aistudio/7e22f6c8027d8223db6c7_fea7173e.jpg"
+                     alt="Ông Lê Quang Hùng trao đổi cùng đại biểu bên xe DA 601 THOR"
+                     style="object-position: center 22%;"
+                     loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+              </div>
+              <figcaption class="strip-caption is-empty"></figcaption>
+            </figure>
+
+            <figure class="strip-card">
+              <div class="photo-frame aspect-3-2"
+                   data-lightbox
+                   data-src="./public/assets/aistudio/Xe_b_c_th_p_DA_601_THOR__t_i_Tri_n_l_m_Qu_c_ph_ng_qu_c_t__Vi_t_Nam_2026.__nh__VCC_274064d8.jpg"
+                   data-caption="Xe bọc thép DA 601 THOR tại Triển lãm Quốc phòng quốc tế Việt Nam 2026. Ảnh: ĐVCC">
+                <img src="./public/assets/aistudio/Xe_b_c_th_p_DA_601_THOR__t_i_Tri_n_l_m_Qu_c_ph_ng_qu_c_t__Vi_t_Nam_2026.__nh__VCC_274064d8.jpg"
+                     alt="Xe bọc thép DA 601 THOR tại Triển lãm Quốc phòng quốc tế Việt Nam 2026. Ảnh: ĐVCC"
+                     style="object-position: center 55%;"
+                     loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+              </div>
+              <figcaption class="strip-caption">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                <span>Xe bọc thép DA 601 THOR tại Triển lãm Quốc phòng quốc tế Việt Nam 2026. Ảnh: ĐVCC</span>
+              </figcaption>
+            </figure>
+
+            <figure class="strip-card">
+              <div class="photo-frame aspect-3-2"
+                   data-lightbox
+                   data-src="./public/assets/aistudio/db0751eda55825067c492_67f09004.jpg"
+                   data-caption="">
+                <img src="./public/assets/aistudio/db0751eda55825067c492_67f09004.jpg"
+                     alt="Dàn xe chuyên dụng và xe bọc thép VDF"
+                     style="object-position: center 50%;"
+                     loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+              </div>
+              <figcaption class="strip-caption is-empty"></figcaption>
+            </figure>
+
+            <figure class="strip-card">
+              <div class="photo-frame aspect-3-2"
+                   data-lightbox
+                   data-src="./public/assets/aistudio/NQP03125_2238210f.JPG"
+                   data-caption="">
+                <img src="./public/assets/aistudio/NQP03125_2238210f.JPG"
+                     alt="Góc nhìn ngang xe bọc thép DA 601 THOR"
+                     style="object-position: center 65%;"
+                     loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+              </div>
+              <figcaption class="strip-caption is-empty"></figcaption>
+            </figure>
+
+            <figure class="strip-card">
+              <div class="photo-frame aspect-3-2"
+                   data-lightbox
+                   data-src="./public/assets/aistudio/NQP03113_b1fd7809.JPG"
+                   data-caption="">
+                <img src="./public/assets/aistudio/NQP03113_b1fd7809.JPG"
+                     alt="Cửa sau xe bọc thép DA 601 THOR"
+                     style="object-position: center 55%;"
+                     loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+              </div>
+              <figcaption class="strip-caption is-empty"></figcaption>
+            </figure>
+
+            <figure class="strip-card">
+              <div class="photo-frame aspect-3-2"
+                   data-lightbox
+                   data-src="./public/assets/aistudio/Xe_b_c_th_p_DA_601_THOR_g_y__n_t__ng_m_nh_v_i_ngo_i_h_nh_h_m_h_.__nh_TR_N_L_U_82e6393d.JPG"
+                   data-caption="Xe bọc thép DA 601 THOR gây ấn tượng mạnh với ngoại hình hầm hố. Ảnh: TRẦN LƯU">
+                <img src="./public/assets/aistudio/Xe_b_c_th_p_DA_601_THOR_g_y__n_t__ng_m_nh_v_i_ngo_i_h_nh_h_m_h_.__nh_TR_N_L_U_82e6393d.JPG"
+                     alt="Xe bọc thép DA 601 THOR gây ấn tượng mạnh với ngoại hình hầm hố. Ảnh: TRẦN LƯU"
+                     style="object-position: center 58%;"
+                     loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+              </div>
+              <figcaption class="strip-caption">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                <span>Xe bọc thép DA 601 THOR gây ấn tượng mạnh với ngoại hình hầm hố. Ảnh: TRẦN LƯU</span>
+              </figcaption>
+            </figure>
+
+            <figure class="strip-card">
+              <div class="photo-frame aspect-3-2"
+                   data-lightbox
+                   data-src="./public/assets/aistudio/To_n_b__k_nh_tr_n_xe___t_m_c_b_o_v__STANAG_149c8ed0.JPG"
+                   data-caption="Toàn bộ kính trên xe đạt mức bảo vệ STANAG">
+                <img src="./public/assets/aistudio/To_n_b__k_nh_tr_n_xe___t_m_c_b_o_v__STANAG_149c8ed0.JPG"
+                     alt="Toàn bộ kính trên xe đạt mức bảo vệ STANAG"
+                     style="object-position: center 50%;"
+                     loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+              </div>
+              <figcaption class="strip-caption">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                <span>Toàn bộ kính trên xe đạt mức bảo vệ STANAG</span>
+              </figcaption>
+            </figure>
+
+            <figure class="strip-card">
+              <div class="photo-frame aspect-3-2"
+                   data-lightbox
+                   data-src="./public/assets/aistudio/NQP03102_a20acaa0.JPG"
+                   data-caption="">
+                <img src="./public/assets/aistudio/NQP03102_a20acaa0.JPG"
+                     alt="Cửa bọc thép bên hông xe DA 601 THOR"
+                     style="object-position: center 50%;"
+                     loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+              </div>
+              <figcaption class="strip-caption is-empty"></figcaption>
+            </figure>
+
+            <figure class="strip-card">
+              <div class="photo-frame aspect-3-2"
+                   data-lightbox
+                   data-src="./public/assets/aistudio/NQP03072_ffa3ddef.JPG"
+                   data-caption="">
+                <img src="./public/assets/aistudio/NQP03072_ffa3ddef.JPG"
+                     alt="Khoang lái xe bọc thép DA 601 THOR"
+                     style="object-position: center 35%;"
+                     loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+              </div>
+              <figcaption class="strip-caption is-empty"></figcaption>
+            </figure>
+
+            <figure class="strip-card">
+              <div class="photo-frame aspect-3-2"
+                   data-lightbox
+                   data-src="./public/assets/aistudio/Khoang_xe_c__s_c_ch_a_t_i__a_14_ng__i_ae226ad4.JPG"
+                   data-caption="Khoang xe có sức chứa tối đa 14 người">
+                <img src="./public/assets/aistudio/Khoang_xe_c__s_c_ch_a_t_i__a_14_ng__i_ae226ad4.JPG"
+                     alt="Khoang xe có sức chứa tối đa 14 người"
+                     style="object-position: center 50%;"
+                     loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+              </div>
+              <figcaption class="strip-caption">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                <span>Khoang xe có sức chứa tối đa 14 người</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -2470,7 +2890,7 @@
   <div id="lightbox" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
     <div class="lightbox-shell">
       <div class="lightbox-topbar">
-        <span id="lightbox-counter" class="lightbox-counter tabular-nums">01 / 29</span>
+        <span id="lightbox-counter" class="lightbox-counter tabular-nums">01 / 43</span>
         <div class="lightbox-controls">
           <button type="button" id="lightbox-zoom" class="lb-btn" aria-label="Phóng to hoặc thu nhỏ ảnh">Phóng to 1.5×</button>
           <button type="button" id="lightbox-close" class="lb-btn" aria-label="Đóng trình xem ảnh">Đóng (Esc)</button>
@@ -2660,10 +3080,14 @@
       }
 
       photoFrames.forEach(function (frame, idx) {
+        var captionText = frame.getAttribute('data-caption') || '';
         frame.setAttribute('tabindex', '0');
         frame.setAttribute('role', 'button');
-        frame.setAttribute('aria-label', 'Phóng to ảnh: ' + (frame.getAttribute('data-caption') || ''));
-        frame.addEventListener('click', function () { openLightbox(idx); });
+        frame.setAttribute('aria-label', captionText ? 'Phóng to ảnh: ' + captionText : 'Phóng to ảnh xe bọc thép DA 601 THOR');
+        frame.addEventListener('click', function () {
+          if (stripDragged) return;
+          openLightbox(idx);
+        });
         frame.addEventListener('keydown', function (e) {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
@@ -2671,6 +3095,178 @@
           }
         });
       });
+
+      /* 4. Auto-Scrolling Horizontal Photo Strip (DA 601 THOR) */
+      var stripViewport = document.getElementById('thor-strip-viewport');
+      var stripTrack = document.getElementById('thor-strip-track');
+      var stripPrev = document.getElementById('thor-strip-prev');
+      var stripNext = document.getElementById('thor-strip-next');
+      var stripToggle = document.getElementById('thor-strip-toggle');
+      var stripToggleText = document.getElementById('thor-strip-toggle-text');
+      var stripIconPause = document.getElementById('thor-strip-icon-pause');
+      var stripIconPlay = document.getElementById('thor-strip-icon-play');
+      var stripDragged = false;
+
+      if (stripViewport && stripTrack) {
+        var originalCards = Array.prototype.slice.call(stripTrack.children);
+        var halfWidth = 0;
+        var offset = 0;
+        var manualTarget = null;
+        var isPaused = false;
+        var isHovered = false;
+        var isPointerDown = false;
+        var startPointerX = 0;
+        var startOffset = 0;
+        var lastTs = 0;
+        var speedPxPerSec = 64;
+
+        originalCards.forEach(function (card) {
+          var clone = card.cloneNode(true);
+          clone.setAttribute('aria-hidden', 'true');
+          var origFrame = card.querySelector('[data-lightbox]');
+          var cloneFrame = clone.querySelector('[data-lightbox]');
+          if (origFrame && cloneFrame) {
+            cloneFrame.removeAttribute('data-lightbox');
+            cloneFrame.removeAttribute('tabindex');
+            cloneFrame.removeAttribute('role');
+            var origIdx = photoFrames.indexOf(origFrame);
+            if (origIdx !== -1) {
+              cloneFrame.addEventListener('click', function () {
+                if (stripDragged) return;
+                openLightbox(origIdx);
+              });
+            }
+          }
+          stripTrack.appendChild(clone);
+        });
+
+        function getWrappedOffset(val) {
+          if (halfWidth <= 0) return 0;
+          return ((val % halfWidth) + halfWidth) % halfWidth;
+        }
+
+        function measureStrip() {
+          halfWidth = stripTrack.scrollWidth / 2;
+          if (halfWidth > 0 && manualTarget === null) {
+            offset = getWrappedOffset(offset);
+          }
+        }
+
+        function updateStripTransform() {
+          if (prefersReduced) return;
+          var renderOffset = getWrappedOffset(offset);
+          if (manualTarget === null && halfWidth > 0) {
+            offset = renderOffset;
+          }
+          stripTrack.style.transform = 'translate3d(' + (-renderOffset).toFixed(2) + 'px, 0, 0)';
+        }
+
+        function getCardStep() {
+          var firstCard = originalCards[0];
+          if (!firstCard) return 416;
+          var style = window.getComputedStyle(stripTrack);
+          var gap = parseFloat(style.columnGap || style.gap || '16') || 16;
+          return firstCard.getBoundingClientRect().width + gap;
+        }
+
+        function stepStrip(direction) {
+          measureStrip();
+          if (prefersReduced) {
+            stripViewport.scrollBy({ left: direction * getCardStep(), behavior: 'smooth' });
+            return;
+          }
+          var base = manualTarget !== null ? manualTarget : offset;
+          manualTarget = base + direction * getCardStep();
+        }
+
+        function setPausedState(paused) {
+          isPaused = paused;
+          if (stripToggle) {
+            stripToggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
+            stripToggle.setAttribute('aria-label', paused ? 'Tiếp tục dải ảnh tự chuyển động' : 'Tạm dừng dải ảnh tự chuyển động');
+          }
+          if (stripToggleText) stripToggleText.textContent = paused ? 'Tự chạy' : 'Tạm dừng';
+          if (stripIconPause) stripIconPause.style.display = paused ? 'none' : '';
+          if (stripIconPlay) stripIconPlay.style.display = paused ? '' : 'none';
+        }
+
+        if (stripPrev) stripPrev.addEventListener('click', function () { stepStrip(-1); });
+        if (stripNext) stripNext.addEventListener('click', function () { stepStrip(1); });
+        if (stripToggle) {
+          if (prefersReduced) setPausedState(true);
+          stripToggle.addEventListener('click', function () { setPausedState(!isPaused); });
+        }
+
+        stripViewport.addEventListener('mouseenter', function () { isHovered = true; });
+        stripViewport.addEventListener('mouseleave', function () { isHovered = false; });
+        stripViewport.addEventListener('focusin', function () { isHovered = true; });
+        stripViewport.addEventListener('focusout', function () { isHovered = false; });
+
+        stripViewport.addEventListener('pointerdown', function (e) {
+          if (prefersReduced || e.button !== 0) return;
+          isPointerDown = true;
+          stripDragged = false;
+          manualTarget = null;
+          startPointerX = e.clientX;
+          startOffset = offset;
+          stripViewport.classList.add('is-dragging');
+        });
+
+        window.addEventListener('pointermove', function (e) {
+          if (!isPointerDown) return;
+          var dx = e.clientX - startPointerX;
+          if (Math.abs(dx) > 6) stripDragged = true;
+          if (stripDragged) {
+            offset = startOffset - dx;
+            updateStripTransform();
+          }
+        });
+
+        function endPointerDrag() {
+          if (!isPointerDown) return;
+          isPointerDown = false;
+          stripViewport.classList.remove('is-dragging');
+          if (stripDragged) {
+            setTimeout(function () { stripDragged = false; }, 60);
+          }
+        }
+        window.addEventListener('pointerup', endPointerDrag);
+        window.addEventListener('pointercancel', endPointerDrag);
+
+        window.addEventListener('resize', measureStrip, { passive: true });
+        if ('ResizeObserver' in window) {
+          var stripResizeObs = new ResizeObserver(measureStrip);
+          stripResizeObs.observe(stripTrack);
+        }
+        measureStrip();
+
+        function tickStrip(ts) {
+          if (!lastTs) lastTs = ts;
+          var dt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000));
+          lastTs = ts;
+
+          if (!prefersReduced && halfWidth > 0 && !document.hidden) {
+            if (manualTarget !== null) {
+              var diff = manualTarget - offset;
+              if (Math.abs(diff) < 0.6) {
+                offset = manualTarget;
+                manualTarget = null;
+              } else {
+                offset += diff * Math.min(1, dt * 10);
+              }
+              updateStripTransform();
+            } else if (!isPaused && !isHovered && !isPointerDown) {
+              offset += speedPxPerSec * dt;
+              updateStripTransform();
+            }
+          }
+          requestAnimationFrame(tickStrip);
+        }
+
+        if (!prefersReduced) {
+          requestAnimationFrame(tickStrip);
+        }
+      }
 
       if (lbPrev) lbPrev.addEventListener('click', function () { renderLightbox(currentIdx - 1); });
       if (lbNext) lbNext.addEventListener('click', function () { renderLightbox(currentIdx + 1); });
