@@ -47,17 +47,20 @@
     }
 
     html {
+      overflow-x: hidden;
+      overflow-x: clip;
+      width: 100%;
       scroll-behavior: smooth;
       -webkit-text-size-adjust: 100%;
     }
 
     body {
       margin: 0;
+      width: 100%;
       background-color: var(--paper-tech);
       color: var(--ink-dark);
       font-family: var(--font-sans);
       line-height: 1.75;
-      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
@@ -172,31 +175,37 @@
       max-height: 100vh;
       max-height: 100svh;
       z-index: 0;
+      overflow: hidden;
+      isolation: isolate;
       pointer-events: none;
+      -webkit-transform: translateZ(0);
       transform: translateZ(0);
     }
 
     .hero-cover {
-      position: relative;
-      width: 100%;
-      height: 100%;
+      position: absolute;
+      inset: 0;
+      z-index: 0;
       overflow: hidden;
+      background-color: var(--military-deep);
       cursor: default;
     }
 
-    .hero-cover img {
+    .hero-cover video {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
+      display: block;
       object-fit: cover;
-      object-position: center 65%;
+      object-position: center center;
       pointer-events: none;
     }
 
     .hero-scrim {
       position: absolute;
       inset: 0;
+      z-index: 1;
       pointer-events: none;
       background: linear-gradient(
         180deg,
@@ -238,8 +247,8 @@
       padding: 6px 16px;
       border-radius: 2px;
       margin: 0 0 14px;
-      backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
     }
 
     .hero-part-tag {
@@ -272,8 +281,8 @@
     }
 
     @media (max-width: 768px) {
-      .hero-cover img {
-        object-position: 54% 65%;
+      .hero-cover video {
+        object-position: center center;
       }
       .hero-content {
         padding: 28px 18px 84px;
@@ -338,6 +347,8 @@
       -webkit-hyphens: none;
       color: var(--ink-dark);
       overflow-wrap: break-word;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .article-prose p:last-child {
@@ -367,6 +378,8 @@
       hyphens: none;
       -webkit-hyphens: none;
       overflow-wrap: break-word;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     @media (max-width: 520px) {
@@ -384,6 +397,8 @@
       z-index: 2;
       background-color: var(--paper-tech);
       padding: 52px 20px 36px;
+      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     main {
@@ -392,6 +407,8 @@
       background-color: var(--paper-tech);
       display: flow-root;
       padding-top: 20px;
+      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     .sapo-card {
@@ -560,10 +577,6 @@
       transition: transform 680ms var(--ease-out-expo), opacity 360ms ease;
     }
 
-    .photo-frame:hover img {
-      transform: scale(1.028);
-    }
-
     .photo-frame::after {
       content: "Phóng to";
       position: absolute;
@@ -586,13 +599,14 @@
       pointer-events: none;
     }
 
-    .photo-frame:hover::after {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .hero .photo-frame::after {
-      display: none;
+    @media (hover: hover) {
+      .photo-frame:hover img {
+        transform: scale(1.028);
+      }
+      .photo-frame:hover::after {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .aspect-16-9 { aspect-ratio: 16 / 9; }
@@ -600,7 +614,6 @@
     .aspect-16-10 { aspect-ratio: 16 / 10; }
     .aspect-4-3 { aspect-ratio: 4 / 3; }
     .aspect-3-2 { aspect-ratio: 3 / 2; }
-    .aspect-square { aspect-ratio: 1 / 1; }
 
     .photo-caption {
       margin: 12px 0 0;
@@ -610,6 +623,16 @@
       font-size: 0.82rem;
       line-height: 1.55;
       color: var(--ink-muted);
+    }
+
+    .photo-caption > span,
+    .video-caption > span,
+    .strip-caption > span {
+      min-width: 0;
+      flex: 1 1 0%;
+      overflow-wrap: break-word;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .photo-caption.on-dark {
@@ -689,7 +712,7 @@
 
     .bento-3 {
       display: grid;
-      grid-template-columns: 7fr 5fr;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
       gap: 14px;
       align-items: stretch;
     }
@@ -698,53 +721,57 @@
       display: grid;
       grid-template-rows: 1fr 1fr;
       gap: 14px;
+      min-width: 0;
     }
 
     .bento-3-main {
       height: 100%;
       min-height: 320px;
+      min-width: 0;
     }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
     }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+    .grid-2 > * {
+      min-width: 0;
     }
 
     .triptych-editorial {
       display: grid;
-      grid-template-columns: 1fr 1.18fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr) minmax(0, 1fr);
       gap: 14px;
       align-items: stretch;
     }
 
     .triptych-side {
       aspect-ratio: 6 / 5;
+      min-width: 0;
     }
 
     .triptych-center {
       height: 100%;
+      min-width: 0;
     }
 
     .pair-asymmetric {
       display: grid;
-      grid-template-columns: 1.42fr 1fr;
+      grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
       gap: 14px;
       align-items: stretch;
     }
 
     .pair-asymmetric-lead {
       aspect-ratio: 3 / 2;
+      min-width: 0;
     }
 
     .pair-asymmetric-side {
       height: 100%;
+      min-width: 0;
     }
 
     .stack-gap {
@@ -754,7 +781,7 @@
     }
 
     @media (max-width: 768px) {
-      .bento-3, .grid-2, .grid-3, .pair-asymmetric {
+      .bento-3, .grid-2, .pair-asymmetric {
         grid-template-columns: 1fr;
       }
       .bento-3-main {
@@ -868,6 +895,7 @@
 
     .quote-figure {
       margin: 0;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       background: var(--military-surface);
@@ -893,6 +921,7 @@
 
     .quote-panel {
       position: relative;
+      min-width: 0;
       padding: 40px 42px;
       display: flex;
       flex-direction: column;
@@ -913,6 +942,9 @@
       line-height: 1.9;
       font-style: italic;
       color: var(--ivory-light);
+      overflow-wrap: break-word;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .quote-signature {
@@ -923,6 +955,9 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 16px;
+    }
+    .quote-signature > * {
+      min-width: 0;
     }
 
     .quote-author-name {
@@ -1017,13 +1052,14 @@
 
     .spotlight-grid {
       display: grid;
-      grid-template-columns: 5fr 7fr;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
       align-items: stretch;
     }
 
     .spotlight-media {
       border-radius: 0;
       min-height: 320px;
+      min-width: 0;
       height: 100%;
     }
 
@@ -1033,6 +1069,7 @@
 
     .spotlight-body {
       padding: 32px;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -1044,6 +1081,8 @@
       font-size: 1.45rem;
       color: var(--military-deep);
       margin: 0 0 6px;
+      overflow-wrap: break-word;
+      overflow-wrap: anywhere;
     }
 
     .spotlight-role {
@@ -1060,6 +1099,9 @@
       font-size: 1rem;
       line-height: 1.78;
       color: var(--ink-dark);
+      overflow-wrap: break-word;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     @media (max-width: 760px) {
@@ -1100,7 +1142,7 @@
       position: relative;
       z-index: 1;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
     }
 
@@ -1108,7 +1150,7 @@
       position: relative;
       z-index: 1;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
     }
 
@@ -1118,6 +1160,7 @@
       padding: 20px 16px;
       border-radius: var(--radius-sm);
       text-align: center;
+      min-width: 0;
     }
 
     .metric-tile.is-highlight {
@@ -1161,6 +1204,11 @@
       gap: 26px;
     }
 
+    .milestone-box > div:last-child {
+      min-width: 0;
+      flex: 1 1 0%;
+    }
+
     .milestone-date {
       background: var(--crimson-star);
       color: var(--ivory-light);
@@ -1194,6 +1242,9 @@
       font-size: 1.06rem;
       line-height: 1.8;
       color: var(--ink-dark);
+      overflow-wrap: break-word;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     @media (max-width: 640px) {
@@ -1223,35 +1274,6 @@
       background: rgba(46, 64, 48, 0.72);
     }
 
-    .dossier-bar {
-      position: relative;
-      z-index: 1;
-      background: rgba(29, 43, 31, 0.88);
-      border-bottom: 1px solid var(--brass-soft);
-      padding: 12px 32px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-family: var(--font-tech);
-    }
-
-    .dossier-bar-left {
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--brass-gold);
-    }
-
-    .dossier-bar-right {
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ivory-muted);
-    }
-
     .dossier-body {
       position: relative;
       z-index: 1;
@@ -1269,13 +1291,8 @@
       gap: 16px;
     }
 
-    .dossier-sub {
-      font-family: var(--font-tech);
-      font-size: 0.76rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ivory-muted);
-      margin-bottom: 4px;
+    .dossier-head > div {
+      min-width: 0;
     }
 
     .dossier-title {
@@ -1295,7 +1312,7 @@
 
     .kpi-grid-4 {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
     }
 
@@ -1304,6 +1321,7 @@
       border: 1px solid var(--hairline-light);
       border-radius: var(--radius-sm);
       padding: 16px;
+      min-width: 0;
     }
 
     .kpi-label {
@@ -1346,7 +1364,7 @@
 
     .subsys-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
     }
 
@@ -1355,6 +1373,7 @@
       border: 1px solid var(--hairline-light);
       border-radius: var(--radius-sm);
       padding: 20px;
+      min-width: 0;
     }
 
     .subsys-title {
@@ -1372,30 +1391,6 @@
       border-bottom: 1px solid var(--hairline-light);
     }
 
-    .subsys-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      font-size: 0.92rem;
-      color: rgba(244, 245, 238, 0.9);
-    }
-
-    .subsys-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      line-height: 1.55;
-    }
-
-    .subsys-bullet {
-      color: var(--brass-gold);
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
     .dossier-prose {
       border-top: 1px solid var(--hairline-light);
       padding-top: 20px;
@@ -1403,13 +1398,15 @@
       font-size: 0.98rem;
       line-height: 1.82;
       color: rgba(244, 245, 238, 0.88);
+      overflow-wrap: break-word;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     @media (max-width: 900px) {
-      .kpi-grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .kpi-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 680px) {
-      .dossier-bar { padding: 12px 18px; }
       .dossier-body { padding: 22px 18px; }
       .subsys-grid { grid-template-columns: 1fr; }
     }
@@ -1442,6 +1439,7 @@
       inset: 0;
       z-index: 100;
       background: rgba(20, 30, 22, 0.95);
+      -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
       display: none;
       align-items: center;
@@ -1565,6 +1563,10 @@
       color: var(--ivory-light);
       text-align: center;
       max-width: 780px;
+      width: 100%;
+      overflow-wrap: break-word;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     /* ===================================================================== */
@@ -1592,10 +1594,18 @@
       padding: 20px 0;
       cursor: grab;
       touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
     }
 
     .thor-strip-viewport.is-dragging {
       cursor: grabbing;
+    }
+
+    .thor-strip-viewport img {
+      -webkit-user-drag: none;
+      pointer-events: none;
     }
 
     .thor-strip-track {
@@ -1604,11 +1614,15 @@
       gap: 20px;
       width: max-content;
       will-change: transform;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
     }
 
     .strip-card {
       flex: 0 0 76vw;
+      flex-basis: clamp(310px, min(86vw, calc((84vh - 80px) * 1.5)), 1260px);
       flex-basis: clamp(310px, min(86vw, calc((84svh - 80px) * 1.5)), 1260px);
+      min-width: 0;
       display: flex;
       flex-direction: column;
       background: var(--military-surface);
@@ -1667,23 +1681,6 @@
         font-size: 0.82rem;
       }
     }
-
-    /* Reduced Motion Compliance */
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .hero-animate, .reveal-media, .photo-frame img, .lightbox-stage img {
-        animation: none !important;
-        transition: none !important;
-        transform: none !important;
-        opacity: 1 !important;
-      }
-      .thor-strip-viewport {
-        overflow-x: auto;
-      }
-      .thor-strip-track {
-        transform: none !important;
-      }
-    }
   </style>
 </head>
 <body>
@@ -1694,11 +1691,17 @@
   <section id="hero" class="hero">
     <div class="hero-media">
       <div class="hero-cover">
-        <img src="./public/assets/aistudio/XCB-01_ta_i_Le___ky__nie__m_80_na_m_Ca_ch_ma_ng_tha_ng_8_va__Quo__c_kha_nh_2_9_2025._A_nh_HOA_NG_TRIE__U_4f460662.jpg"
-             alt="Xe chiến đấu bộ binh XCB-01 tại Lễ kỷ niệm 80 năm Cách mạng tháng 8 và Quốc khánh 2/9/2025. Ảnh: HOÀNG TRIỀU"
-             fetchpriority="high"
-             decoding="async"
-             referrerpolicy="no-referrer" />
+        <video id="hero-bg-video"
+               src="./public/assets/aistudio/bia_2_82505470.mp4"
+               poster="./public/assets/aistudio/bia_2_poster.jpg"
+               autoplay
+               muted
+               loop
+               playsinline
+               webkit-playsinline="true"
+               disableRemotePlayback
+               preload="auto"
+               aria-hidden="true"></video>
       </div>
       <div class="hero-scrim" aria-hidden="true"></div>
     </div>
@@ -2977,7 +2980,38 @@
     (function () {
       'use strict';
 
-      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var heroVideo = document.getElementById('hero-bg-video');
+      if (heroVideo) {
+        heroVideo.defaultMuted = true;
+        heroVideo.muted = true;
+        heroVideo.playsInline = true;
+        var unlockHeroVideo = function () {
+          document.removeEventListener('touchstart', unlockHeroVideo);
+          document.removeEventListener('click', unlockHeroVideo);
+          tryPlayHero();
+        };
+        var tryPlayHero = function () {
+          if (!heroVideo.paused) return;
+          var p = heroVideo.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(function () {
+              document.addEventListener('touchstart', unlockHeroVideo, { once: true, passive: true });
+              document.addEventListener('click', unlockHeroVideo, { once: true, passive: true });
+            });
+          }
+        };
+        if (heroVideo.readyState >= 2) {
+          tryPlayHero();
+        } else {
+          heroVideo.addEventListener('loadedmetadata', tryPlayHero, { once: true });
+          heroVideo.addEventListener('loadeddata', tryPlayHero, { once: true });
+          heroVideo.addEventListener('canplay', tryPlayHero, { once: true });
+        }
+        heroVideo.addEventListener('ended', function () {
+          heroVideo.currentTime = 0;
+          tryPlayHero();
+        });
+      }
 
       /* 1. Safe Smooth Reveal for Below-the-Fold Media Frames */
       var revealNodes = Array.prototype.slice.call(document.querySelectorAll('.reveal-media'));
@@ -2987,59 +3021,66 @@
         el.classList.add('is-visible');
       }
 
-      if (!prefersReduced && 'IntersectionObserver' in window) {
-        var viewportH = window.innerHeight || document.documentElement.clientHeight || 800;
-        var pendingNodes = [];
+      if (revealNodes.length) {
+        var initialVh = window.innerHeight || document.documentElement.clientHeight || 800;
+        var pendingRevealNodes = [];
 
         revealNodes.forEach(function (el) {
           var rect = el.getBoundingClientRect();
-          if (rect.top > viewportH + 40) {
+          if (rect.top > initialVh + 40) {
             el.classList.add('is-pending');
-            pendingNodes.push(el);
+            pendingRevealNodes.push(el);
           } else {
             el.classList.add('is-visible');
           }
         });
 
-        var mediaObserver = new IntersectionObserver(function (entries, obs) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              revealElement(entry.target);
-              obs.unobserve(entry.target);
-            }
-          });
-        }, { rootMargin: '140px 0px 140px 0px', threshold: 0 });
+        var mediaObserver = null;
+        if ('IntersectionObserver' in window) {
+          mediaObserver = new IntersectionObserver(function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                revealElement(entry.target);
+                obs.unobserve(entry.target);
+              }
+            });
+          }, { rootMargin: '160px 0px 160px 0px', threshold: 0 });
 
-        pendingNodes.forEach(function (el) { mediaObserver.observe(el); });
+          pendingRevealNodes.forEach(function (el) { mediaObserver.observe(el); });
+        }
 
-        /* Passive scroll fallback ensures no frame ever stays hidden */
+        /* Passive scroll/resize/load fallback ensures no frame ever stays hidden (including inside iframes) */
         var revealTicking = false;
         function checkPendingReveals() {
           revealTicking = false;
+          if (!pendingRevealNodes.length) return;
           var vh = window.innerHeight || document.documentElement.clientHeight || 800;
-          pendingNodes = pendingNodes.filter(function (el) {
+          pendingRevealNodes = pendingRevealNodes.filter(function (el) {
             if (!el.classList.contains('is-pending')) return false;
             var r = el.getBoundingClientRect();
-            if (r.top <= vh + 140) {
+            if (r.top <= vh + 160) {
               revealElement(el);
-              mediaObserver.unobserve(el);
+              if (mediaObserver) mediaObserver.unobserve(el);
               return false;
             }
             return true;
           });
         }
-        window.addEventListener('scroll', function () {
-          if (!revealTicking && pendingNodes.length) {
+        function scheduleRevealCheck() {
+          if (!revealTicking && pendingRevealNodes.length) {
             revealTicking = true;
             requestAnimationFrame(checkPendingReveals);
           }
-        }, { passive: true });
-      } else {
-        revealNodes.forEach(revealElement);
+        }
+        window.addEventListener('scroll', scheduleRevealCheck, { passive: true });
+        document.addEventListener('scroll', scheduleRevealCheck, { passive: true, capture: true });
+        window.addEventListener('resize', scheduleRevealCheck, { passive: true });
+        window.addEventListener('orientationchange', scheduleRevealCheck, { passive: true });
+        window.addEventListener('load', checkPendingReveals, { passive: true });
       }
 
       /* 2. Tabular Number Count-Up Animation */
-      var counterNodes = document.querySelectorAll('.counter-up');
+      var counterNodes = Array.prototype.slice.call(document.querySelectorAll('.counter-up'));
       function formatCounterValue(val, decimals, separator) {
         if (decimals > 0) {
           return val.toFixed(decimals).replace('.', ',');
@@ -3056,17 +3097,12 @@
         var prefix = el.dataset.prefix || '';
         var suffix = el.dataset.suffix || '';
         var separator = el.dataset.separator || '';
-
-        if (prefersReduced) {
-          el.textContent = prefix + formatCounterValue(target, decimals, separator) + suffix;
-          return;
-        }
-
         var duration = 900;
-        var startTime = performance.now();
+        var startTime = null;
 
         function step(now) {
-          var elapsed = now - startTime;
+          if (startTime === null) startTime = now;
+          var elapsed = Math.max(0, now - startTime);
           var t = Math.min(1, elapsed / duration);
           var eased = 1 - Math.pow(1 - t, 3);
           el.textContent = prefix + formatCounterValue(target * eased, decimals, separator) + suffix;
@@ -3079,17 +3115,51 @@
         requestAnimationFrame(step);
       }
 
-      if ('IntersectionObserver' in window) {
-        var counterObserver = new IntersectionObserver(function (entries, obs) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              animateCounter(entry.target);
-              obs.unobserve(entry.target);
-            }
-          });
-        }, { rootMargin: '80px 0px 80px 0px', threshold: 0 });
+      if (counterNodes.length) {
+        var pendingCounters = counterNodes.slice();
+        var counterObserver = null;
 
-        counterNodes.forEach(function (el) { counterObserver.observe(el); });
+        if ('IntersectionObserver' in window) {
+          counterObserver = new IntersectionObserver(function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                animateCounter(entry.target);
+                obs.unobserve(entry.target);
+              }
+            });
+          }, { rootMargin: '100px 0px 100px 0px', threshold: 0 });
+
+          pendingCounters.forEach(function (el) { counterObserver.observe(el); });
+        }
+
+        var counterTicking = false;
+        function checkPendingCounters() {
+          counterTicking = false;
+          if (!pendingCounters.length) return;
+          var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+          pendingCounters = pendingCounters.filter(function (el) {
+            if (el.dataset.animated === '1') return false;
+            var r = el.getBoundingClientRect();
+            if (r.top <= vh + 100) {
+              animateCounter(el);
+              if (counterObserver) counterObserver.unobserve(el);
+              return false;
+            }
+            return true;
+          });
+        }
+        function scheduleCounterCheck() {
+          if (!counterTicking && pendingCounters.length) {
+            counterTicking = true;
+            requestAnimationFrame(checkPendingCounters);
+          }
+        }
+        window.addEventListener('scroll', scheduleCounterCheck, { passive: true });
+        document.addEventListener('scroll', scheduleCounterCheck, { passive: true, capture: true });
+        window.addEventListener('resize', scheduleCounterCheck, { passive: true });
+        window.addEventListener('orientationchange', scheduleCounterCheck, { passive: true });
+        window.addEventListener('load', checkPendingCounters, { passive: true });
+        checkPendingCounters();
       }
 
       /* 3. Full Photo Gallery Lightbox (Keyboard, Next/Prev, Zoom, Touch Swipe) */
@@ -3158,26 +3228,26 @@
       /* 4. Auto-Scrolling Horizontal Photo Strip (DA 601 THOR) */
       var stripViewport = document.getElementById('thor-strip-viewport');
       var stripTrack = document.getElementById('thor-strip-track');
-      var stripPrev = document.getElementById('thor-strip-prev');
-      var stripNext = document.getElementById('thor-strip-next');
-      var stripToggle = document.getElementById('thor-strip-toggle');
-      var stripToggleText = document.getElementById('thor-strip-toggle-text');
-      var stripIconPause = document.getElementById('thor-strip-icon-pause');
-      var stripIconPlay = document.getElementById('thor-strip-icon-play');
       var stripDragged = false;
 
       if (stripViewport && stripTrack) {
         var originalCards = Array.prototype.slice.call(stripTrack.children);
-        var halfWidth = 0;
+        var clonedCards = [];
+        var loopDistance = 0;
         var offset = 0;
-        var manualTarget = null;
-        var isPaused = false;
         var isHovered = false;
+        var isKeyboardFocused = false;
+        var lastInputWasKeyboard = false;
         var isPointerDown = false;
+        var activePointerId = null;
         var startPointerX = 0;
         var startOffset = 0;
         var lastTs = 0;
         var speedPxPerSec = 64;
+
+        document.addEventListener('keydown', function () {
+          lastInputWasKeyboard = true;
+        }, { passive: true, capture: true });
 
         originalCards.forEach(function (card) {
           var clone = card.cloneNode(true);
@@ -3196,103 +3266,136 @@
               });
             }
           }
+          clonedCards.push(clone);
           stripTrack.appendChild(clone);
         });
 
+        var firstOriginal = originalCards[0] || null;
+        var firstClone = clonedCards[0] || null;
+
         function getWrappedOffset(val) {
-          if (halfWidth <= 0) return 0;
-          return ((val % halfWidth) + halfWidth) % halfWidth;
+          if (loopDistance <= 0) return 0;
+          return ((val % loopDistance) + loopDistance) % loopDistance;
         }
 
         function measureStrip() {
-          halfWidth = stripTrack.scrollWidth / 2;
-          if (halfWidth > 0 && manualTarget === null) {
+          var dist = 0;
+          if (firstOriginal && firstClone) {
+            dist = firstClone.offsetLeft - firstOriginal.offsetLeft;
+          }
+          if (!(dist > 0)) {
+            dist = stripTrack.scrollWidth / 2;
+          }
+          loopDistance = dist > 0 ? dist : 0;
+          if (loopDistance > 0) {
             offset = getWrappedOffset(offset);
           }
         }
 
         function updateStripTransform() {
-          if (prefersReduced) return;
           var renderOffset = getWrappedOffset(offset);
-          if (manualTarget === null && halfWidth > 0) {
+          if (loopDistance > 0) {
             offset = renderOffset;
           }
-          stripTrack.style.transform = 'translate3d(' + (-renderOffset).toFixed(2) + 'px, 0, 0)';
+          var tx = 'translate3d(' + (-renderOffset).toFixed(2) + 'px, 0, 0)';
+          stripTrack.style.webkitTransform = tx;
+          stripTrack.style.transform = tx;
         }
 
-        function getCardStep() {
-          var firstCard = originalCards[0];
-          if (!firstCard) return 416;
-          var style = window.getComputedStyle(stripTrack);
-          var gap = parseFloat(style.columnGap || style.gap || '16') || 16;
-          return firstCard.getBoundingClientRect().width + gap;
-        }
-
-        function stepStrip(direction) {
-          measureStrip();
-          if (prefersReduced) {
-            stripViewport.scrollBy({ left: direction * getCardStep(), behavior: 'smooth' });
-            return;
-          }
-          var base = manualTarget !== null ? manualTarget : offset;
-          manualTarget = base + direction * getCardStep();
-        }
-
-        function setPausedState(paused) {
-          isPaused = paused;
-          if (stripToggle) {
-            stripToggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
-            stripToggle.setAttribute('aria-label', paused ? 'Tiếp tục dải ảnh tự chuyển động' : 'Tạm dừng dải ảnh tự chuyển động');
-          }
-          if (stripToggleText) stripToggleText.textContent = paused ? 'Tự chạy' : 'Tạm dừng';
-          if (stripIconPause) stripIconPause.style.display = paused ? 'none' : '';
-          if (stripIconPlay) stripIconPlay.style.display = paused ? '' : 'none';
-        }
-
-        if (stripPrev) stripPrev.addEventListener('click', function () { stepStrip(-1); });
-        if (stripNext) stripNext.addEventListener('click', function () { stepStrip(1); });
-        if (stripToggle) {
-          if (prefersReduced) setPausedState(true);
-          stripToggle.addEventListener('click', function () { setPausedState(!isPaused); });
-        }
-
-        stripViewport.addEventListener('mouseenter', function () { isHovered = true; });
-        stripViewport.addEventListener('mouseleave', function () { isHovered = false; });
-        stripViewport.addEventListener('focusin', function () { isHovered = true; });
-        stripViewport.addEventListener('focusout', function () { isHovered = false; });
-
-        stripViewport.addEventListener('pointerdown', function (e) {
-          if (prefersReduced || e.button !== 0) return;
-          isPointerDown = true;
-          stripDragged = false;
-          manualTarget = null;
-          startPointerX = e.clientX;
-          startOffset = offset;
-          stripViewport.classList.add('is-dragging');
+        stripViewport.addEventListener('dragstart', function (e) {
+          e.preventDefault();
         });
 
-        window.addEventListener('pointermove', function (e) {
-          if (!isPointerDown) return;
-          var dx = e.clientX - startPointerX;
-          if (Math.abs(dx) > 6) stripDragged = true;
-          if (stripDragged) {
-            offset = startOffset - dx;
-            updateStripTransform();
-          }
+        stripViewport.addEventListener('focusin', function () {
+          if (lastInputWasKeyboard) isKeyboardFocused = true;
+        });
+        stripViewport.addEventListener('focusout', function () {
+          isKeyboardFocused = false;
         });
 
-        function endPointerDrag() {
-          if (!isPointerDown) return;
-          isPointerDown = false;
-          stripViewport.classList.remove('is-dragging');
-          if (stripDragged) {
-            setTimeout(function () { stripDragged = false; }, 60);
-          }
-        }
-        window.addEventListener('pointerup', endPointerDrag);
-        window.addEventListener('pointercancel', endPointerDrag);
+        if ('PointerEvent' in window) {
+          stripViewport.addEventListener('pointerenter', function (e) {
+            if (e.pointerType === 'mouse') isHovered = true;
+          });
+          stripViewport.addEventListener('pointerleave', function (e) {
+            if (e.pointerType === 'mouse') isHovered = false;
+          });
 
+          stripViewport.addEventListener('pointerdown', function (e) {
+            lastInputWasKeyboard = false;
+            isKeyboardFocused = false;
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            if (e.pointerType === 'mouse') e.preventDefault();
+            if (e.pointerType !== 'mouse') isHovered = false;
+            isPointerDown = true;
+            activePointerId = e.pointerId;
+            stripDragged = false;
+            startPointerX = e.clientX;
+            startOffset = offset;
+            stripViewport.classList.add('is-dragging');
+          });
+
+          window.addEventListener('pointermove', function (e) {
+            if (!isPointerDown) return;
+            if (activePointerId !== null && e.pointerId !== activePointerId) return;
+            var dx = e.clientX - startPointerX;
+            if (Math.abs(dx) > 6) stripDragged = true;
+            if (stripDragged) {
+              offset = startOffset - dx;
+              updateStripTransform();
+            }
+          });
+
+          function endPointerDrag(e) {
+            if (!isPointerDown) return;
+            if (e && activePointerId !== null && e.pointerId !== undefined && e.pointerId !== activePointerId) return;
+            isPointerDown = false;
+            activePointerId = null;
+            stripViewport.classList.remove('is-dragging');
+            if (stripDragged) {
+              setTimeout(function () { stripDragged = false; }, 60);
+            }
+          }
+          window.addEventListener('pointerup', endPointerDrag);
+          window.addEventListener('pointercancel', endPointerDrag);
+        } else {
+          stripViewport.addEventListener('touchstart', function (e) {
+            if (!e.touches || !e.touches.length) return;
+            isHovered = false;
+            isKeyboardFocused = false;
+            isPointerDown = true;
+            stripDragged = false;
+            startPointerX = e.touches[0].clientX;
+            startOffset = offset;
+          }, { passive: true });
+
+          stripViewport.addEventListener('touchmove', function (e) {
+            if (!isPointerDown || !e.touches || !e.touches.length) return;
+            var dx = e.touches[0].clientX - startPointerX;
+            if (Math.abs(dx) > 6) stripDragged = true;
+            if (stripDragged) {
+              offset = startOffset - dx;
+              updateStripTransform();
+            }
+          }, { passive: true });
+
+          function endLegacyTouch() {
+            if (!isPointerDown) return;
+            isPointerDown = false;
+            if (stripDragged) {
+              setTimeout(function () { stripDragged = false; }, 60);
+            }
+          }
+          window.addEventListener('touchend', endLegacyTouch, { passive: true });
+          window.addEventListener('touchcancel', endLegacyTouch, { passive: true });
+        }
+
+        window.addEventListener('load', measureStrip, { passive: true });
         window.addEventListener('resize', measureStrip, { passive: true });
+        window.addEventListener('orientationchange', measureStrip, { passive: true });
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(measureStrip);
+        }
         if ('ResizeObserver' in window) {
           var stripResizeObs = new ResizeObserver(measureStrip);
           stripResizeObs.observe(stripTrack);
@@ -3304,27 +3407,18 @@
           var dt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000));
           lastTs = ts;
 
-          if (!prefersReduced && halfWidth > 0 && !document.hidden) {
-            if (manualTarget !== null) {
-              var diff = manualTarget - offset;
-              if (Math.abs(diff) < 0.6) {
-                offset = manualTarget;
-                manualTarget = null;
-              } else {
-                offset += diff * Math.min(1, dt * 10);
-              }
-              updateStripTransform();
-            } else if (!isPaused && !isHovered && !isPointerDown) {
-              offset += speedPxPerSec * dt;
-              updateStripTransform();
-            }
+          if (loopDistance <= 0) {
+            measureStrip();
+          }
+
+          if (loopDistance > 0 && !document.hidden && !isHovered && !isKeyboardFocused && !isPointerDown) {
+            offset += speedPxPerSec * dt;
+            updateStripTransform();
           }
           requestAnimationFrame(tickStrip);
         }
 
-        if (!prefersReduced) {
-          requestAnimationFrame(tickStrip);
-        }
+        requestAnimationFrame(tickStrip);
       }
 
       if (lbPrev) lbPrev.addEventListener('click', function () { renderLightbox(currentIdx - 1); });
